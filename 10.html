@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 10 - Penilaian Sikap (Afektif) | Evaluasi dan Penilaian Pembelajaran SD/MI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --dark: #1a1a2e;
+            --dark-lighter: #16213e;
+            --dark-card: #0f3460;
+            --white: #ffffff;
+            --cream: #f8f4e8;
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 46, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .chapter-header {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 50px 80px;
+            position: relative;
+            text-align: center;
+        }
+
+        .chapter-header-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .chapter-number-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            opacity: 0.85;
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .chapter-breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .breadcrumb-link {
+            padding: 10px 22px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            padding: 80px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 70px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(15, 52, 96, 0.3));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .content-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+        }
+
+        .block-letter {
+            display: inline-block;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .content-block h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin: 25px 0 15px;
+            padding-left: 15px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .content-block ul, .content-block ol {
+            margin: 15px 0 20px 25px;
+            color: var(--text-light);
+        }
+
+        .content-block li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .content-block ul li::marker {
+            color: var(--gold);
+        }
+
+        .content-block ol li::marker {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '\f0eb';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box p {
+            color: var(--gold-light) !important;
+            font-style: italic;
+        }
+
+        .quote-box {
+            background: rgba(15, 52, 96, 0.4);
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .quote-box .quote-author {
+            display: block;
+            margin-top: 10px;
+            color: var(--gold);
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(15, 52, 96, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .content-table th {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            padding: 15px;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .content-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-light);
+        }
+
+        .content-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .important-points {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(192, 57, 43, 0.05));
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .important-points h3 {
+            font-family: 'Playfair Display', serif;
+            color: #e74c3c;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-points ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .important-points li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: var(--text-light);
+            border-bottom: 1px solid rgba(231, 76, 60, 0.1);
+        }
+
+        .important-points li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #e74c3c;
+        }
+
+        .important-points li:last-child {
+            border-bottom: none;
+        }
+
+        .formative-test-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .formative-test-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .formative-test-section p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-test {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-test:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 60px 0 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 52, 96, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-btn-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-btn-text {
+            flex: 1;
+        }
+
+        .nav-btn-label {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-btn.next {
+            text-align: right;
+            flex-direction: row-reverse;
+        }
+
+        .footer {
+            padding: 60px 50px 30px;
+            background: rgba(10, 10, 20, 0.8);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chapter-header {
+                padding: 120px 20px 60px;
+            }
+
+            .chapter-number-big {
+                font-size: 5rem;
+            }
+
+            .chapter-title {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 40px 20px;
+            }
+
+            .content-block {
+                padding: 25px 20px;
+            }
+
+            .block-title {
+                font-size: 1.4rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn.next {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 65%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 92%; animation-delay: 5s;"></div>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">EPPI SD/MI</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#keunggulan">Keunggulan</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="chapter-header">
+        <div class="chapter-header-content">
+            <div class="chapter-badge">Bab 10 dari 16</div>
+            <div class="chapter-number-big">10</div>
+            <h1 class="chapter-title">Penilaian Sikap (Afektif)</h1>
+            <p class="chapter-subtitle">
+                Memahami konsep, teknik, dan instrumen penilaian sikap dalam pembelajaran di SD/MI. Penilaian afektif sebagai bagian penting dalam membentuk karakter dan kepribadian siswa sesuai dengan nilai-nilai Pancasila dan karakter bangsa.
+            </p>
+            <div class="chapter-breadcrumb">
+                <a href="index.html" class="breadcrumb-link"><i class="fas fa-home"></i> Beranda</a>
+                <a href="index.html#bab" class="breadcrumb-link"><i class="fas fa-list"></i> Daftar Bab</a>
+                <a href="uji-formatif-10.html" class="breadcrumb-link"><i class="fas fa-clipboard-check"></i> Uji Formatif</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+
+        <!-- A -->
+        <div class="content-block">
+            <div class="block-letter">A</div>
+            <h2 class="block-title">Pengertian Penilaian Sikap (Afektif)</h2>
+            <p>
+                <strong>Penilaian sikap</strong> atau penilaian afektif adalah proses pengukuran terhadap aspek-aspek non-kognitif yang meliputi sikap, nilai, minat, motivasi, dan karakter siswa. Penilaian ini bertujuan untuk mengetahui sejauh mana siswa telah menginternalisasi nilai-nilai yang diharapkan dalam pembelajaran dan kehidupan sehari-hari.
+            </p>
+
+            <div class="quote-box">
+                "Penilaian sikap bukan hanya tentang apa yang dilakukan siswa, tetapi tentang siapa mereka menjadi sebagai pribadi yang berkarakter."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+
+            <p>
+                Dalam Kurikulum Merdeka, penilaian sikap menjadi salah satu komponen penting dalam penilaian holistik siswa. Penilaian sikap tidak hanya dilakukan untuk memberikan nilai, tetapi juga untuk <strong>membentuk dan mengembangkan karakter</strong> siswa sesuai dengan Profil Pelajar Pancasila.
+            </p>
+
+            <h4>Karakteristik Penilaian Sikap</h4>
+            <ul>
+                <li><strong>Abstrak</strong> — sikap tidak dapat diamati secara langsung, tetapi melalui perilaku yang tampak</li>
+                <li><strong>Berkembang</strong> — sikap dapat berubah seiring waktu dan pengalaman</li>
+                <li><strong>Kontekstual</strong> — sikap sangat dipengaruhi oleh situasi dan lingkungan</li>
+                <li><strong>Holistik</strong> — penilaian sikap mencakup berbagai aspek kehidupan siswa</li>
+            </ul>
+        </div>
+
+        <!-- B -->
+        <div class="content-block">
+            <div class="block-letter">B</div>
+            <h2 class="block-title">Aspek-Aspek Penilaian Sikap di SD/MI</h2>
+            <p>
+                Penilaian sikap di SD/MI mencakup berbagai aspek yang relevan dengan perkembangan siswa dan tujuan pendidikan nasional:
+            </p>
+
+            <h4>1. Sikap Spiritual</h4>
+            <p>
+                Berkaitan dengan <strong>keyakinan dan ketaatan</strong> siswa terhadap Tuhan Yang Maha Esa. Aspek ini mencakup:
+            </p>
+            <ul>
+                <li>Ketaatan beribadah sesuai agama yang dianut</li>
+                <li>Rasa syukur kepada Tuhan</li>
+                <li>Menghargai perbedaan agama</li>
+                <li>Berperilaku jujur dan amanah</li>
+            </ul>
+
+            <h4>2. Sikap Sosial</h4>
+            <p>
+                Berkaitan dengan <strong>interaksi dan hubungan</strong> siswa dengan orang lain. Aspek ini mencakup:
+            </p>
+            <ul>
+                <li><strong>Gotong royong</strong> — bekerja sama, tolong-menolong</li>
+                <li><strong>Disiplin</strong> — kepatuhan terhadap aturan</li>
+                <li><strong>Tanggung jawab</strong> — melaksanakan tugas dengan baik</li>
+                <li><strong>Santun</strong> — berperilaku sopan dan menghormati</li>
+                <li><strong>Percaya diri</strong> — keyakinan pada kemampuan diri</li>
+                <li><strong>Peduli</strong> — kepedulian terhadap sesama dan lingkungan</li>
+            </ul>
+
+            <h4>3. Sikap terhadap Pembelajaran</h4>
+            <p>
+                Berkaitan dengan <strong>minat dan motivasi</strong> siswa dalam belajar. Aspek ini mencakup:
+            </p>
+            <ul>
+                <li>Minat terhadap mata pelajaran</li>
+                <li>Motivasi belajar</li>
+                <li>Kemandirian dalam belajar</li>
+                <li>Ketekunan dan kerja keras</li>
+                <li>Kreativitas dan inovasi</li>
+            </ul>
+
+            <h4>4. Sikap terhadap Diri Sendiri</h4>
+            <p>
+                Berkaitan dengan <strong>penerimaan dan pengembangan</strong> diri siswa. Aspek ini mencakup:
+            </p>
+            <ul>
+                <li>Harga diri dan percaya diri</li>
+                <li>Kemampuan mengelola emosi</li>
+                <li>Kesadaran akan kekuatan dan kelemahan</li>
+                <li>Kemampuan mengambil keputusan</li>
+            </ul>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek Sikap</th>
+                            <th>Indikator</th>
+                            <th>Contoh Perilaku</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Spiritual</td>
+                            <td>Ketaatan beribadah</td>
+                            <td>Melaksanakan salat tepat waktu</td>
+                        </tr>
+                        <tr>
+                            <td>Sosial</td>
+                            <td>Gotong royong</td>
+                            <td>Membantu teman yang kesulitan</td>
+                        </tr>
+                        <tr>
+                            <td>Pembelajaran</td>
+                            <td>Motivasi belajar</td>
+                            <td>Antusias mengikuti pelajaran</td>
+                        </tr>
+                        <tr>
+                            <td>Diri Sendiri</td>
+                            <td>Percaya diri</td>
+                            <td>Berani menyampaikan pendapat</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- C -->
+        <div class="content-block">
+            <div class="block-letter">C</div>
+            <h2 class="block-title">Teknik Penilaian Sikap</h2>
+            <p>
+                Penilaian sikap memerlukan teknik khusus karena sifatnya yang abstrak. Beberapa teknik yang dapat digunakan:
+            </p>
+
+            <h4>1. Observasi</h4>
+            <p>
+                Observasi adalah teknik penilaian sikap yang paling umum digunakan. Guru <strong>mengamati perilaku</strong> siswa dalam berbagai situasi dan mencatatnya.
+            </p>
+            <ul>
+                <li><strong>Observasi terstruktur</strong> — menggunakan lembar observasi dengan indikator yang sudah ditentukan</li>
+                <li><strong>Observasi tidak terstruktur</strong> — mencatat perilaku penting secara naratif (catatan anekdot)</li>
+                <li><strong>Observasi partisipatif</strong> — guru terlibat dalam situasi yang diamati</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p>Di SD/MI, observasi sebaiknya dilakukan secara <strong>alamiah</strong> dalam konteks pembelajaran sehari-hari, bukan dalam situasi yang dibuat-buat atau menekan siswa.</p>
+            </div>
+
+            <h4>2. Penilaian Diri (Self-Assessment)</h4>
+            <p>
+                Siswa <strong>menilai sikap dan perilakunya sendiri</strong> berdasarkan kriteria yang telah ditentukan. Teknik ini mengembangkan kesadaran diri dan tanggung jawab siswa.
+            </p>
+
+            <h4>3. Penilaian Antar Teman (Peer-Assessment)</h4>
+            <p>
+                Siswa <strong>saling menilai sikap dan perilaku</strong> temannya. Teknik ini mengembangkan kemampuan analisis dan objektivitas.
+            </p>
+
+            <h4>4. Jurnal Sikap</h4>
+            <p>
+                Siswa <strong>menuliskan refleksi</strong> tentang sikap dan perilakunya dalam jurnal. Guru dapat membaca dan memberikan umpan balik.
+            </p>
+
+            <h4>5. Wawancara</h4>
+            <p>
+                Guru melakukan <strong>percakapan langsung</strong> dengan siswa untuk mengetahui sikap, minat, dan motivasi mereka.
+            </p>
+
+            <h4>6. Skala Sikap</h4>
+            <p>
+                Menggunakan <strong>skala Likert</strong> atau skala lainnya untuk mengukur kecenderungan sikap siswa terhadap suatu hal.
+            </p>
+        </div>
+
+        <!-- D -->
+        <div class="content-block">
+            <div class="block-letter">D</div>
+            <h2 class="block-title">Instrumen Penilaian Sikap</h2>
+            <p>
+                Berbagai instrumen dapat digunakan untuk menilai sikap siswa di SD/MI:
+            </p>
+
+            <h4>1. Lembar Observasi</h4>
+            <p>
+                Lembar observasi berisi <strong>indikator-indikator sikap</strong> yang diamati dengan skala penilaian. Contoh format:
+            </p>
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Aspek Sikap</th>
+                            <th>Skor 1</th>
+                            <th>Skor 2</th>
+                            <th>Skor 3</th>
+                            <th>Skor 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Bekerja sama dengan teman</td>
+                            <td>Tidak pernah</td>
+                            <td>Jarang</td>
+                            <td>Sering</td>
+                            <td>Selalu</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Menghargai pendapat orang lain</td>
+                            <td>Tidak pernah</td>
+                            <td>Jarang</td>
+                            <td>Sering</td>
+                            <td>Selalu</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Bertanggung jawab pada tugas</td>
+                            <td>Tidak pernah</td>
+                            <td>Jarang</td>
+                            <td>Sering</td>
+                            <td>Selalu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>2. Angket Sikap</h4>
+            <p>
+                Angket berisi <strong>pernyataan-pernyataan</strong> yang direspon oleh siswa. Contoh:
+            </p>
+            <ul>
+                <li>"Saya senang belajar matematika" (SS/S/N/TS/STS)</li>
+                <li>"Saya selalu membantu teman yang kesulitan" (SS/S/N/TS/STS)</li>
+            </ul>
+
+            <h4>3. Catatan Anekdot</h4>
+            <p>
+                Guru mencatat <strong>kejadian/perilaku penting</strong> siswa secara naratif. Contoh:
+            </p>
+            <div class="highlight-box">
+                <p><strong>Catatan Anekdot:</strong><br>
+                Tanggal: 15 Maret 2026<br>
+                Nama: Andi<br>
+                Kejadian: Andi membantu Budi yang terjatuh di lapangan dan mengantarkannya ke UKS.<br>
+                Sikap yang terlihat: Peduli dan tolong-menolong.</p>
+            </div>
+
+            <h4>4. Rubrik Penilaian Sikap</h4>
+            <p>
+                Rubrik berisi <strong>kriteria dan deskripsi</strong> untuk setiap level pencapaian sikap.
+            </p>
+        </div>
+
+        <!-- E -->
+        <div class="content-block">
+            <div class="block-letter">E</div>
+            <h2 class="block-title">Profil Pelajar Pancasila dalam Penilaian Sikap</h2>
+            <p>
+                Dalam Kurikulum Merdeka, penilaian sikap mengacu pada <strong>Profil Pelajar Pancasila</strong> yang menjadi tujuan akhir pendidikan di Indonesia. Enam dimensi Profil Pelajar Pancasila:
+            </p>
+
+            <h4>1. Beriman, Bertakwa kepada Tuhan YME, dan Berakhlak Mulia</h4>
+            <p>
+                Siswa menunjukkan <strong>ketaatan beragama</strong> dan perilaku yang mencerminkan akhlak mulia.
+            </p>
+
+            <h4>2. Mandiri</h4>
+            <p>
+                Siswa memiliki <strong>inisiatif dan kemampuan</strong> untuk belajar dan berkembang secara mandiri.
+            </p>
+
+            <h4>3. Bergotong Royong</h4>
+            <p>
+                Siswa mampu <strong>bekerja sama</strong> dan saling membantu dalam berbagai situasi.
+            </p>
+
+            <h4>4. Berkebinekaan Global</h4>
+            <p>
+                Siswa <strong>menghargai keberagaman</strong> budaya dan mampu berinteraksi dengan masyarakat global.
+            </p>
+
+            <h4>5. Bernalar Kritis</h4>
+            <p>
+                Siswa mampu <strong>berpikir logis dan kritis</strong> dalam menghadapi berbagai persoalan.
+            </p>
+
+            <h4>6. Kreatif</h4>
+            <p>
+                Siswa memiliki <strong>kemampuan menghasilkan</strong> ide dan karya yang inovatif.
+            </p>
+
+            <div class="quote-box">
+                "Penilaian sikap dalam Kurikulum Merdeka bukan hanya tentang memberi nilai, tetapi tentang membentuk generasi yang berkarakter dan berdaya saing global."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+        </div>
+
+        <!-- F -->
+        <div class="content-block">
+            <div class="block-letter">F</div>
+            <h2 class="block-title">Implementasi Penilaian Sikap di SD/MI</h2>
+            <p>
+                Berikut adalah panduan praktis bagi guru SD/MI dalam mengimplementasikan penilaian sikap:
+            </p>
+
+            <h4>1. Perencanaan Penilaian Sikap</h4>
+            <ul>
+                <li>Tentukan <strong>sikap-sikap apa saja</strong> yang akan dinilai</li>
+                <li>Buat <strong>indikator perilaku</strong> yang jelas dan terukur</li>
+                <li>Pilih <strong>teknik penilaian</strong> yang sesuai</li>
+                <li>Siapkan <strong>instrumen penilaian</strong> (lembar observasi, angket, dll.)</li>
+                <li>Tentukan <strong>waktu dan frekuensi</strong> penilaian</li>
+            </ul>
+
+            <h4>2. Pelaksanaan Penilaian Sikap</h4>
+            <ul>
+                <li>Lakukan penilaian dalam <strong>situasi alami</strong> (selama pembelajaran)</li>
+                <li>Libatkan <strong>berbagai sumber</strong> (guru mata pelajaran, wali kelas, siswa)</li>
+                <li>Gunakan <strong>berbagai teknik</strong> secara bergantian</li>
+                <li>Catat <strong>perilaku penting</strong> sebagai bukti penilaian</li>
+            </ul>
+
+            <h4>3. Pengolahan Hasil Penilaian Sikap</h4>
+            <ul>
+                <li>Rekapitulasi hasil penilaian dari berbagai sumber</li>
+                <li>Analisis <strong>perkembangan sikap</strong> siswa dari waktu ke waktu</li>
+                <li>Berikan <strong>deskripsi</strong> yang jelas tentang capaian sikap siswa</li>
+                <li>Identifikasi sikap yang <strong>perlu dikembangkan</strong> lebih lanjut</li>
+            </ul>
+
+            <h4>4. Pelaporan Penilaian Sikap</h4>
+            <ul>
+                <li>Sampaikan hasil penilaian sikap dalam <strong>rapor</strong> dengan deskripsi yang jelas</li>
+                <li>Komunikasikan hasil penilaian kepada <strong>orang tua</strong></li>
+                <li>Berikan <strong>rekomendasi</strong> untuk pengembangan sikap siswa</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p>Penilaian sikap di SD/MI sebaiknya dilakukan dengan pendekatan <strong>positif dan membangun</strong>. Fokus pada kemajuan dan perbaikan, bukan pada kesalahan atau kekurangan siswa.</p>
+            </div>
+        </div>
+
+        <!-- G -->
+        <div class="content-block">
+            <div class="block-letter">G</div>
+            <h2 class="block-title">Tantangan Penilaian Sikap di SD/MI</h2>
+            <p>
+                Penilaian sikap di SD/MI menghadapi berbagai tantangan yang perlu diperhatikan:
+            </p>
+
+            <h4>1. Subjektivitas Penilai</h4>
+            <p>
+                Penilaian sikap sangat rentan terhadap <strong>subjektivitas</strong>. Guru perlu memiliki kesadaran dan upaya untuk menilai secara objektif.
+            </p>
+
+            <h4>2. Kesulitan Mengukur Sikap</h4>
+            <p>
+                Sikap bersifat <strong>abstrak</strong> dan tidak dapat diukur secara langsung. Diperlukan berbagai teknik dan instrumen yang bervariasi.
+            </p>
+
+            <h4>3. Konsistensi Perilaku</h4>
+            <p>
+                Perilaku siswa dapat <strong>berbeda-beda</strong> dalam situasi yang berbeda. Guru perlu melakukan observasi berulang.
+            </p>
+
+            <h4>4. Keterbatasan Waktu</h4>
+            <p>
+                Guru seringkali <strong>kekurangan waktu</strong> untuk melakukan observasi dan pencatatan sikap secara mendalam.
+            </p>
+
+            <h4>5. Pelibatan Orang Tua</h4>
+            <p>
+                Penilaian sikap yang <strong>holistik</strong> memerlukan informasi dari orang tua, namun tidak semua orang tua terlibat aktif.
+            </p>
+
+            <h4>6. Dokumentasi</h4>
+            <p>
+                Penilaian sikap memerlukan <strong>dokumentasi</strong> yang baik untuk mempertanggungjawabkan hasil penilaian.
+            </p>
+
+            <div class="highlight-box">
+                <p>Meskipun penilaian sikap memiliki tantangan, guru tetap harus melaksanakannya dengan <strong>profesional dan konsisten</strong> karena penilaian sikap sangat penting untuk pembentukan karakter siswa.</p>
+            </div>
+        </div>
+
+        <!-- Important Points -->
+        <div class="important-points">
+            <h3><i class="fas fa-star"></i> Poin Penting untuk Dipahami</h3>
+            <ul>
+                <li>Pahami pengertian dan karakteristik penilaian sikap (afektif)</li>
+                <li>Kuasai berbagai aspek sikap yang dinilai: spiritual, sosial, pembelajaran, dan diri sendiri</li>
+                <li>Kenali berbagai teknik penilaian sikap: observasi, self-assessment, peer-assessment, jurnal, wawancara, skala sikap</li>
+                <li>Pahami instrumen penilaian sikap: lembar observasi, angket, catatan anekdot, rubrik</li>
+                <li>Pahami hubungan penilaian sikap dengan Profil Pelajar Pancasila</li>
+                <li>Mampu mengimplementasikan penilaian sikap secara praktis di SD/MI</li>
+            </ul>
+        </div>
+
+        <!-- Formative Test -->
+        <div class="formative-test-section">
+            <h3><i class="fas fa-clipboard-check"></i> Uji Formatif Bab 10</h3>
+            <p>Uji pemahaman Anda terhadap materi Penilaian Sikap (Afektif) melalui soal-soal formatif yang telah disiapkan.</p>
+            <a href="uji-formatif-10.html" class="btn-test">
+                <i class="fas fa-play-circle"></i> Kerjakan Uji Formatif
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="9.html" class="nav-btn">
+                <div class="nav-btn-icon"><i class="fas fa-arrow-left"></i></div>
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Sebelumnya</div>
+                    <div class="nav-btn-title">Bab 9 ←</div>
+                </div>
+            </a>
+            <a href="11.html" class="nav-btn next">
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Selanjutnya</div>
+                    <div class="nav-btn-title">Bab 11 →</div>
+                </div>
+                <div class="nav-btn-icon"><i class="fas fa-arrow-right"></i></div>
+            </a>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Evaluasi & Penilaian Pembelajaran SD/MI</h3>
+                <p>Buku referensi akademik untuk mahasiswa, guru, dan praktisi pendidikan dasar dalam memahami konsep dan implementasi evaluasi pembelajaran yang efektif.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi Buku</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#tentang">Tentang Penulis</a></li>
+                    <li><a href="index.html#bab">Daftar Bab</a></li>
+                    <li><a href="index.html#keunggulan">Keunggulan</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Daftar Bab</h4>
+                <ul>
+                    <li><a href="1.html">Bab 1 - Konsep Dasar</a></li>
+                    <li><a href="2.html">Bab 2 - Penilaian Pembelajaran</a></li>
+                    <li><a href="3.html">Bab 3 - Fungsi & Tujuan</a></li>
+                    <li><a href="4.html">Bab 4 - Prinsip Evaluasi</a></li>
+                    <li><a href="5.html">Bab 5 - Asesmen Diagnostik</a></li>
+                    <li><a href="6.html">Bab 6 - Asesmen Formatif</a></li>
+                    <li><a href="7.html">Bab 7 - Asesmen Sumatif</a></li>
+                    <li><a href="8.html">Bab 8 - UTS</a></li>
+                    <li><a href="9.html">Bab 9 - Teknik & Instrumen</a></li>
+                    <li><a href="10.html">Bab 10 - Penilaian Sikap</a></li>
+                    <li><a href="index.html#bab">Lihat Semua →</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wiwin Arbaini Wahyuningsih, M.Pd. — Evaluasi dan Penilaian Pembelajaran SD/MI</p>
+            <p><i class="fas fa-envelope"></i> wiwin721004@gmail.com | <i class="fas fa-university"></i> PGMI</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

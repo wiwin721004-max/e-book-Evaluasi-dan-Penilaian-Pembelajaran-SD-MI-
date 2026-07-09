@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 3 - Fungsi dan Tujuan Evaluasi Pembelajaran | Evaluasi dan Penilaian Pembelajaran SD/MI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --dark: #1a1a2e;
+            --dark-lighter: #16213e;
+            --dark-card: #0f3460;
+            --white: #ffffff;
+            --cream: #f8f4e8;
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 46, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .chapter-header {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 50px 80px;
+            position: relative;
+            text-align: center;
+        }
+
+        .chapter-header-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .chapter-number-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            opacity: 0.85;
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .chapter-breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .breadcrumb-link {
+            padding: 10px 22px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            padding: 80px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 70px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(15, 52, 96, 0.3));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .content-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+        }
+
+        .block-letter {
+            display: inline-block;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .content-block h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin: 25px 0 15px;
+            padding-left: 15px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .content-block ul, .content-block ol {
+            margin: 15px 0 20px 25px;
+            color: var(--text-light);
+        }
+
+        .content-block li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .content-block ul li::marker {
+            color: var(--gold);
+        }
+
+        .content-block ol li::marker {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '\f0eb';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box p {
+            color: var(--gold-light) !important;
+            font-style: italic;
+        }
+
+        .quote-box {
+            background: rgba(15, 52, 96, 0.4);
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .quote-box .quote-author {
+            display: block;
+            margin-top: 10px;
+            color: var(--gold);
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(15, 52, 96, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .content-table th {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            padding: 15px;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .content-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-light);
+        }
+
+        .content-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .important-points {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(192, 57, 43, 0.05));
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .important-points h3 {
+            font-family: 'Playfair Display', serif;
+            color: #e74c3c;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-points ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .important-points li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: var(--text-light);
+            border-bottom: 1px solid rgba(231, 76, 60, 0.1);
+        }
+
+        .important-points li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #e74c3c;
+        }
+
+        .important-points li:last-child {
+            border-bottom: none;
+        }
+
+        .formative-test-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .formative-test-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .formative-test-section p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-test {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-test:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 60px 0 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 52, 96, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-btn-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-btn-text {
+            flex: 1;
+        }
+
+        .nav-btn-label {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-btn.next {
+            text-align: right;
+            flex-direction: row-reverse;
+        }
+
+        .footer {
+            padding: 60px 50px 30px;
+            background: rgba(10, 10, 20, 0.8);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chapter-header {
+                padding: 120px 20px 60px;
+            }
+
+            .chapter-number-big {
+                font-size: 5rem;
+            }
+
+            .chapter-title {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 40px 20px;
+            }
+
+            .content-block {
+                padding: 25px 20px;
+            }
+
+            .block-title {
+                font-size: 1.4rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn.next {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 65%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 92%; animation-delay: 5s;"></div>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">EPPI SD/MI</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#keunggulan">Keunggulan</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="chapter-header">
+        <div class="chapter-header-content">
+            <div class="chapter-badge">Bab 3 dari 16</div>
+            <div class="chapter-number-big">03</div>
+            <h1 class="chapter-title">Fungsi dan Tujuan Evaluasi Pembelajaran</h1>
+            <p class="chapter-subtitle">
+                Memahami secara mendalam berbagai fungsi evaluasi pembelajaran (selektif, diagnostik, penempatan, dan pengukur keberhasilan) serta tujuan-tujuan strategis evaluasi dalam konteks pendidikan di SD/MI.
+            </p>
+            <div class="chapter-breadcrumb">
+                <a href="index.html" class="breadcrumb-link"><i class="fas fa-home"></i> Beranda</a>
+                <a href="index.html#bab" class="breadcrumb-link"><i class="fas fa-list"></i> Daftar Bab</a>
+                <a href="uji-formatif-3.html" class="breadcrumb-link"><i class="fas fa-clipboard-check"></i> Uji Formatif</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+
+        <!-- A -->
+        <div class="content-block">
+            <div class="block-letter">A</div>
+            <h2 class="block-title">Pengertian Fungsi dan Tujuan Evaluasi</h2>
+            <p>
+                Evaluasi pembelajaran memiliki dua dimensi penting yang saling terkait: <strong>fungsi</strong> dan <strong>tujuan</strong>. Fungsi evaluasi merujuk pada peran atau kegunaan evaluasi dalam sistem pendidikan, sedangkan tujuan evaluasi merujuk pada sasaran yang ingin dicapai melalui pelaksanaan evaluasi. Seorang guru SD/MI perlu memahami keduanya agar dapat melaksanakan evaluasi secara efektif dan bermakna.
+            </p>
+
+            <div class="quote-box">
+                "Evaluasi bukan sekadar alat untuk mengukur hasil belajar, tetapi juga instrumen strategis untuk meningkatkan kualitas proses pembelajaran secara keseluruhan."
+                <span class="quote-author">— Nana Sudjana</span>
+            </div>
+
+            <p>
+                Dalam konteks pembelajaran di SD/MI, evaluasi berfungsi sebagai <strong>jembatan</strong> antara proses pembelajaran dan pencapaian tujuan pendidikan. Evaluasi yang baik tidak hanya memberikan gambaran tentang apa yang telah dicapai siswa, tetapi juga memberikan arahan tentang langkah-langkah perbaikan yang perlu dilakukan.
+            </p>
+        </div>
+
+        <!-- B -->
+        <div class="content-block">
+            <div class="block-letter">B</div>
+            <h2 class="block-title">Empat Fungsi Evaluasi Pembelajaran</h2>
+            <p>
+                Menurut Nana Sudjana, evaluasi pembelajaran memiliki empat fungsi utama yang saling melengkapi. Keempat fungsi ini menjadi landasan penting dalam pelaksanaan evaluasi di SD/MI.
+            </p>
+
+            <h4>1. Fungsi Selektif</h4>
+            <p>
+                Evaluasi berfungsi sebagai alat untuk <strong>menyeleksi</strong> peserta didik berdasarkan kriteria tertentu. Fungsi ini mencakup:
+            </p>
+            <ul>
+                <li><strong>Seleksi masuk</strong> — menentukan siswa yang diterima di sekolah tertentu</li>
+                <li><strong>Penentuan kenaikan kelas</strong> — memilih siswa yang memenuhi syarat untuk naik ke kelas berikutnya</li>
+                <li><strong>Penentuan kelulusan</strong> — memilih siswa yang berhak lulus dari satuan pendidikan</li>
+                <li><strong>Pemilihan siswa berprestasi</strong> — mengidentifikasi siswa dengan kemampuan unggul untuk diberi penghargaan</li>
+            </ul>
+            <div class="highlight-box">
+                <p>Di SD/MI, fungsi selektif tidak boleh bersifat <em>high-stakes</em> yang menekan siswa. Fungsi ini harus dilaksanakan dengan memperhatikan hakikat pendidikan dasar yang bersifat membangun dan memotivasi.</p>
+            </div>
+
+            <h4>2. Fungsi Diagnostik</h4>
+            <p>
+                Evaluasi berfungsi sebagai alat <strong>diagnostik</strong> untuk mengidentifikasi kesulitan belajar siswa dan kelemahan dalam proses pembelajaran. Fungsi ini mencakup:
+            </p>
+            <ul>
+                <li>Mengidentifikasi siswa yang mengalami kesulitan belajar</li>
+                <li>Mengetahui kelemahan-kelemahan dalam proses pembelajaran</li>
+                <li>Menemukan faktor-faktor yang memengaruhi hasil belajar</li>
+                <li>Menentukan jenis bantuan yang tepat bagi siswa yang membutuhkan</li>
+            </ul>
+            <p>
+                Di SD/MI, fungsi diagnostik sangat penting karena siswa pada usia sekolah dasar memiliki karakteristik perkembangan yang beragam. Deteksi dini terhadap kesulitan belajar dapat mencegah kegagalan belajar yang lebih serius di jenjang berikutnya.
+            </p>
+
+            <h4>3. Fungsi Penempatan (Placement)</h4>
+            <p>
+                Evaluasi berfungsi untuk <strong>menempatkan</strong> siswa dalam situasi belajar yang sesuai dengan karakteristik dan kemampuannya. Fungsi ini mencakup:
+            </p>
+            <ul>
+                <li>Pengelompokan siswa berdasarkan tingkat kemampuan (misalnya, kelas unggulan atau kelas reguler)</li>
+                <li>Penempatan siswa dalam program pembelajaran yang sesuai dengan minat dan bakatnya</li>
+                <li>Penyusunan kelompok belajar homogen atau heterogen berdasarkan hasil evaluasi</li>
+                <li>Penempatan siswa dalam program remedial atau pengayaan</li>
+            </ul>
+            <div class="highlight-box">
+                <p>Dalam Kurikulum Merdeka, fungsi penempatan lebih ditekankan pada asesmen diagnostik di awal pembelajaran untuk memetakan kemampuan siswa dan merancang pembelajaran yang berdiferensiasi.</p>
+            </div>
+
+            <h4>4. Fungsi Pengukur Keberhasilan</h4>
+            <p>
+                Evaluasi berfungsi untuk <strong>mengukur</strong> sejauh mana keberhasilan proses pembelajaran, baik dari sisi siswa, guru, program, maupun lembaga pendidikan. Fungsi ini mencakup:
+            </p>
+            <ul>
+                <li>Mengukur tingkat pencapaian kompetensi siswa</li>
+                <li>Mengukur efektivitas metode dan strategi pembelajaran</li>
+                <li>Mengukur kualitas program pembelajaran secara keseluruhan</li>
+                <li>Mengukur keberhasilan sekolah dalam mencapai tujuan pendidikan</li>
+            </ul>
+
+            <div class="quote-box">
+                "Keberhasilan pembelajaran tidak hanya diukur dari nilai tinggi, tetapi dari sejauh mana siswa mengalami perubahan positif dalam pengetahuan, sikap, dan keterampilan."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+        </div>
+
+        <!-- C -->
+        <div class="content-block">
+            <div class="block-letter">C</div>
+            <h2 class="block-title">Tujuan Evaluasi Pembelajaran</h2>
+            <p>
+                Evaluasi pembelajaran memiliki berbagai tujuan yang bersifat strategis dalam sistem pendidikan. Secara umum, tujuan evaluasi pembelajaran dapat diklasifikasikan sebagai berikut:
+            </p>
+
+            <h4>1. Mengetahui Tingkat Pencapaian Tujuan Pembelajaran</h4>
+            <p>
+                Tujuan utama evaluasi adalah untuk mengetahui sejauh mana tujuan pembelajaran telah tercapai. Evaluasi memberikan informasi apakah kompetensi yang diharapkan telah dikuasai oleh siswa atau belum.
+            </p>
+
+            <h4>2. Memberikan Umpan Balik bagi Perbaikan Proses Pembelajaran</h4>
+            <p>
+                Hasil evaluasi memberikan <strong>feedback</strong> bagi guru untuk memperbaiki proses pembelajaran. Informasi tentang kelemahan siswa dan kekurangan metode pembelajaran menjadi dasar perbaikan.
+            </p>
+
+            <h4>3. Menyediakan Informasi untuk Pengambilan Keputusan</h4>
+            <p>
+                Evaluasi menyediakan data dan informasi yang diperlukan untuk pengambilan keputusan pendidikan, seperti:
+            </p>
+            <ul>
+                <li>Keputusan kenaikan kelas atau kelulusan</li>
+                <li>Keputusan tentang program remedial atau pengayaan</li>
+                <li>Keputusan tentang pengembangan kurikulum</li>
+                <li>Keputusan tentang alokasi sumber daya pendidikan</li>
+            </ul>
+
+            <h4>4. Meningkatkan Motivasi Belajar Siswa</h4>
+            <p>
+                Evaluasi yang dilaksanakan dengan baik dapat meningkatkan <strong>motivasi</strong> belajar siswa. Siswa akan termotivasi untuk belajar lebih giat jika mengetahui bahwa hasil belajarnya akan dievaluasi secara objektif dan bermakna.
+            </p>
+
+            <h4>5. Menjadi Dasar Pelaksanaan Program Remedial dan Pengayaan</h4>
+            <p>
+                Hasil evaluasi digunakan untuk mengidentifikasi siswa yang memerlukan program <strong>remedial</strong> (bagi yang belum mencapai KKM) dan program <strong>pengayaan</strong> (bagi yang telah melampaui KKM).
+            </p>
+
+            <h4>6. Menyediakan Data untuk Pelaporan Hasil Belajar</h4>
+            <p>
+                Evaluasi menghasilkan data yang digunakan untuk <strong>pelaporan</strong> hasil belajar kepada berbagai pemangku kepentingan, seperti orang tua, sekolah, dan pemerintah.
+            </p>
+
+            <h4>7. Menilai Efektivitas Metode dan Media Pembelajaran</h4>
+            <p>
+                Evaluasi juga bertujuan untuk menilai apakah metode dan media pembelajaran yang digunakan efektif dalam mencapai tujuan pembelajaran.
+            </p>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tujuan Evaluasi</th>
+                            <th>Manfaat di SD/MI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Mengetahui pencapaian tujuan</td>
+                            <td>Mengetahui apakah siswa telah menguasai kompetensi dasar</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Memberikan umpan balik</td>
+                            <td>Memperbaiki metode pembelajaran di kelas</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Pengambilan keputusan</td>
+                            <td>Menentukan kenaikan kelas dan kelulusan</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Meningkatkan motivasi</td>
+                            <td>Memberikan penghargaan atas prestasi siswa</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Remedial dan pengayaan</td>
+                            <td>Memberikan bantuan sesuai kebutuhan siswa</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Pelaporan hasil belajar</td>
+                            <td>Menyampaikan perkembangan siswa kepada orang tua</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- D -->
+        <div class="content-block">
+            <div class="block-letter">D</div>
+            <h2 class="block-title">Fungsi Evaluasi dalam Kurikulum Merdeka</h2>
+            <p>
+                Dalam Kurikulum Merdeka yang saat ini diterapkan di SD/MI, fungsi dan tujuan evaluasi mengalami <strong>pergeseran paradigma</strong>. Beberapa perubahan penting meliputi:
+            </p>
+
+            <h4>1. Asesmen Diagnostik sebagai Fungsi Penempatan</h4>
+            <p>
+                Asesmen diagnostik di awal pembelajaran berfungsi untuk memetakan kemampuan awal siswa, sehingga guru dapat merancang pembelajaran yang sesuai dengan tingkat kemampuan siswa (pembelajaran berdiferensiasi).
+            </p>
+
+            <h4>2. Asesmen Formatif sebagai Fungsi Diagnostik Berkelanjutan</h4>
+            <p>
+                Asesmen formatif yang dilakukan selama proses pembelajaran berfungsi sebagai alat diagnostik untuk memantau perkembangan belajar siswa secara berkelanjutan.
+            </p>
+
+            <h4>3. Asesmen Sumatif sebagai Fungsi Pengukur Keberhasilan</h4>
+            <p>
+                Asesmen sumatif di akhir semester atau akhir jenjang berfungsi untuk mengukur pencapaian hasil belajar secara keseluruhan.
+            </p>
+
+            <div class="highlight-box">
+                <p>Kurikulum Merdeka menekankan bahwa <strong>assessment for learning</strong> dan <strong>assessment as learning</strong> lebih penting daripada <strong>assessment of learning</strong>. Evaluasi bukan untuk menghakimi, tetapi untuk memajukan pembelajaran.</p>
+            </div>
+
+            <h4>Perbedaan Fungsi Evaluasi: Kurikulum 2013 vs Kurikulum Merdeka</h4>
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Kurikulum 2013</th>
+                            <th>Kurikulum Merdeka</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fokus utama</strong></td>
+                            <td>Penilaian hasil belajar (sumatif)</td>
+                            <td>Penilaian proses dan hasil (formatif + sumatif)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fungsi diagnostik</strong></td>
+                            <td>Terbatas pada identifikasi kesulitan</td>
+                            <td>Asesmen diagnostik di awal dan berkelanjutan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fungsi penempatan</strong></td>
+                            <td>Pengelompokan berdasarkan nilai</td>
+                            <td>Pembelajaran berdiferensiasi berdasarkan profil siswa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fungsi selektif</strong></td>
+                            <td>Penekanan pada ketuntasan</td>
+                            <td>Penekanan pada kemajuan dan perkembangan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- E -->
+        <div class="content-block">
+            <div class="block-letter">E</div>
+            <h2 class="block-title">Implementasi Fungsi Evaluasi di SD/MI</h2>
+            <p>
+                Guru SD/MI perlu mengimplementasikan keempat fungsi evaluasi secara <strong>terpadu</strong> dalam kegiatan pembelajaran sehari-hari. Berikut panduan praktisnya:
+            </p>
+
+            <h4>Fungsi Selektif di SD/MI</h4>
+            <ul>
+                <li>Menggunakan berbagai instrumen penilaian untuk menentukan kenaikan kelas</li>
+                <li>Melibatkan penilaian sikap dan keterampilan selain pengetahuan</li>
+                <li>Menghindari tekanan berlebihan pada siswa dalam penentuan kelulusan</li>
+                <li>Memberikan kesempatan perbaikan bagi siswa yang belum mencapai KKM</li>
+            </ul>
+
+            <h4>Fungsi Diagnostik di SD/MI</h4>
+            <ul>
+                <li>Melakukan asesmen diagnostik di awal pembelajaran (awal tahun dan awal bab)</li>
+                <li>Menganalisis kesulitan belajar siswa secara individual</li>
+                <li>Mengidentifikasi faktor-faktor yang mempengaruhi belajar (internal dan eksternal)</li>
+                <li>Memberikan intervensi dini untuk mencegah kegagalan belajar</li>
+            </ul>
+
+            <h4>Fungsi Penempatan di SD/MI</h4>
+            <ul>
+                <li>Membagi siswa dalam kelompok belajar yang sesuai dengan tingkat kemampuan</li>
+                <li>Menyusun program pembelajaran yang berdiferensiasi</li>
+                <li>Menempatkan siswa dalam program remedial atau pengayaan</li>
+                <li>Mengakomodasi kebutuhan khusus siswa (inklusi)</li>
+            </ul>
+
+            <h4>Fungsi Pengukur Keberhasilan di SD/MI</h4>
+            <ul>
+                <li>Mengukur pencapaian kompetensi siswa secara komprehensif (3 ranah)</li>
+                <li>Mengevaluasi efektivitas metode dan media pembelajaran</li>
+                <li>Menganalisis hasil belajar untuk perbaikan program</li>
+                <li>Melaporkan hasil belajar kepada orang tua secara transparan</li>
+            </ul>
+
+            <div class="quote-box">
+                "Guru SD/MI yang profesional tidak hanya mengukur hasil belajar, tetapi juga menggunakan evaluasi sebagai alat untuk memahami dan membantu setiap siswa mencapai potensi terbaiknya."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+        </div>
+
+        <!-- Important Points -->
+        <div class="important-points">
+            <h3><i class="fas fa-star"></i> Poin Penting untuk Dipahami</h3>
+            <ul>
+                <li>Pahami keempat fungsi evaluasi: selektif, diagnostik, penempatan, dan pengukur keberhasilan</li>
+                <li>Kuasai tujuan-tujuan evaluasi pembelajaran secara komprehensif</li>
+                <li>Pahami perbedaan fungsi evaluasi dalam Kurikulum 2013 dan Kurikulum Merdeka</li>
+                <li>Mampu mengimplementasikan fungsi evaluasi secara terpadu di SD/MI</li>
+                <li>Pahami pentingnya asesmen diagnostik, formatif, dan sumatif dalam Kurikulum Merdeka</li>
+                <li>Siapkan contoh konkret penerapan fungsi evaluasi dalam pembelajaran di kelas</li>
+            </ul>
+        </div>
+
+        <!-- Formative Test -->
+        <div class="formative-test-section">
+            <h3><i class="fas fa-clipboard-check"></i> Uji Formatif Bab 3</h3>
+            <p>Uji pemahaman Anda terhadap materi Fungsi dan Tujuan Evaluasi Pembelajaran melalui soal-soal formatif yang telah disiapkan.</p>
+            <a href="uji-formatif-3.html" class="btn-test">
+                <i class="fas fa-play-circle"></i> Kerjakan Uji Formatif
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="2.html" class="nav-btn">
+                <div class="nav-btn-icon"><i class="fas fa-arrow-left"></i></div>
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Sebelumnya</div>
+                    <div class="nav-btn-title">Bab 2 ←</div>
+                </div>
+            </a>
+            <a href="4.html" class="nav-btn next">
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Selanjutnya</div>
+                    <div class="nav-btn-title">Bab 4 →</div>
+                </div>
+                <div class="nav-btn-icon"><i class="fas fa-arrow-right"></i></div>
+            </a>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Evaluasi & Penilaian Pembelajaran SD/MI</h3>
+                <p>Buku referensi akademik untuk mahasiswa, guru, dan praktisi pendidikan dasar dalam memahami konsep dan implementasi evaluasi pembelajaran yang efektif.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi Buku</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#tentang">Tentang Penulis</a></li>
+                    <li><a href="index.html#bab">Daftar Bab</a></li>
+                    <li><a href="index.html#keunggulan">Keunggulan</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Daftar Bab</h4>
+                <ul>
+                    <li><a href="1.html">Bab 1 - Konsep Dasar</a></li>
+                    <li><a href="2.html">Bab 2 - Penilaian Pembelajaran</a></li>
+                    <li><a href="3.html">Bab 3 - Fungsi & Tujuan</a></li>
+                    <li><a href="index.html#bab">Lihat Semua →</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wiwin Arbaini Wahyuningsih, M.Pd. — Evaluasi dan Penilaian Pembelajaran SD/MI</p>
+            <p><i class="fas fa-envelope"></i> wiwin721004@gmail.com | <i class="fas fa-university"></i> PGMI</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

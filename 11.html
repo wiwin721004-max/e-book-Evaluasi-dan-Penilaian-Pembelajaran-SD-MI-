@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 11 - Penilaian Pengetahuan (Kognitif) | Evaluasi dan Penilaian Pembelajaran SD/MI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --dark: #1a1a2e;
+            --dark-lighter: #16213e;
+            --dark-card: #0f3460;
+            --white: #ffffff;
+            --cream: #f8f4e8;
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 46, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .chapter-header {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 50px 80px;
+            position: relative;
+            text-align: center;
+        }
+
+        .chapter-header-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .chapter-number-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            opacity: 0.85;
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .chapter-breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .breadcrumb-link {
+            padding: 10px 22px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            padding: 80px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 70px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(15, 52, 96, 0.3));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .content-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+        }
+
+        .block-letter {
+            display: inline-block;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .content-block h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin: 25px 0 15px;
+            padding-left: 15px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .content-block ul, .content-block ol {
+            margin: 15px 0 20px 25px;
+            color: var(--text-light);
+        }
+
+        .content-block li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .content-block ul li::marker {
+            color: var(--gold);
+        }
+
+        .content-block ol li::marker {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '\f0eb';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box p {
+            color: var(--gold-light) !important;
+            font-style: italic;
+        }
+
+        .quote-box {
+            background: rgba(15, 52, 96, 0.4);
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .quote-box .quote-author {
+            display: block;
+            margin-top: 10px;
+            color: var(--gold);
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(15, 52, 96, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .content-table th {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            padding: 15px;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .content-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-light);
+        }
+
+        .content-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .important-points {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(192, 57, 43, 0.05));
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .important-points h3 {
+            font-family: 'Playfair Display', serif;
+            color: #e74c3c;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-points ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .important-points li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: var(--text-light);
+            border-bottom: 1px solid rgba(231, 76, 60, 0.1);
+        }
+
+        .important-points li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #e74c3c;
+        }
+
+        .important-points li:last-child {
+            border-bottom: none;
+        }
+
+        .formative-test-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .formative-test-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .formative-test-section p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-test {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-test:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 60px 0 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 52, 96, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-btn-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-btn-text {
+            flex: 1;
+        }
+
+        .nav-btn-label {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-btn.next {
+            text-align: right;
+            flex-direction: row-reverse;
+        }
+
+        .footer {
+            padding: 60px 50px 30px;
+            background: rgba(10, 10, 20, 0.8);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chapter-header {
+                padding: 120px 20px 60px;
+            }
+
+            .chapter-number-big {
+                font-size: 5rem;
+            }
+
+            .chapter-title {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 40px 20px;
+            }
+
+            .content-block {
+                padding: 25px 20px;
+            }
+
+            .block-title {
+                font-size: 1.4rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn.next {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 65%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 92%; animation-delay: 5s;"></div>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">EPPI SD/MI</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#keunggulan">Keunggulan</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="chapter-header">
+        <div class="chapter-header-content">
+            <div class="chapter-badge">Bab 11 dari 16</div>
+            <div class="chapter-number-big">11</div>
+            <h1 class="chapter-title">Penilaian Pengetahuan (Kognitif)</h1>
+            <p class="chapter-subtitle">
+                Memahami konsep, teknik, dan instrumen penilaian pengetahuan dalam pembelajaran di SD/MI. Penilaian kognitif sebagai alat untuk mengukur kemampuan berpikir siswa dari tingkat dasar hingga tingkat tinggi (HOTS).
+            </p>
+            <div class="chapter-breadcrumb">
+                <a href="index.html" class="breadcrumb-link"><i class="fas fa-home"></i> Beranda</a>
+                <a href="index.html#bab" class="breadcrumb-link"><i class="fas fa-list"></i> Daftar Bab</a>
+                <a href="uji-formatif-11.html" class="breadcrumb-link"><i class="fas fa-clipboard-check"></i> Uji Formatif</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+
+        <!-- A -->
+        <div class="content-block">
+            <div class="block-letter">A</div>
+            <h2 class="block-title">Pengertian Penilaian Pengetahuan (Kognitif)</h2>
+            <p>
+                <strong>Penilaian pengetahuan</strong> atau penilaian kognitif adalah proses pengukuran terhadap kemampuan berpikir siswa yang mencakup pengetahuan faktual, konseptual, prosedural, dan metakognitif. Penilaian ini bertujuan untuk mengukur sejauh mana siswa telah menguasai materi pelajaran dan mampu menggunakan pengetahuannya dalam berbagai situasi.
+            </p>
+
+            <div class="quote-box">
+                "Penilaian kognitif bukan hanya tentang apa yang diketahui siswa, tetapi tentang bagaimana mereka menggunakan pengetahuan untuk berpikir, memecahkan masalah, dan menciptakan sesuatu yang baru."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+
+            <p>
+                Dalam Kurikulum Merdeka, penilaian pengetahuan tidak hanya berfokus pada <strong>tingkat mengingat (C1)</strong>, tetapi juga pada <strong>tingkat berpikir tingkat tinggi (HOTS)</strong> seperti menganalisis (C4), mengevaluasi (C5), dan mencipta (C6). Penilaian kognitif yang baik harus mampu mengukur berbagai tingkat kemampuan berpikir siswa.
+            </p>
+
+            <h4>Taksonomi Bloom Revisi</h4>
+            <p>
+                Taksonomi Bloom Revisi (Anderson & Krathwohl, 2001) membagi kemampuan berpikir menjadi 6 tingkatan:
+            </p>
+            <ul>
+                <li><strong>C1 - Mengingat</strong>: Mengambil pengetahuan dari memori jangka panjang</li>
+                <li><strong>C2 - Memahami</strong>: Membangun makna dari pesan pembelajaran</li>
+                <li><strong>C3 - Menerapkan</strong>: Menggunakan prosedur dalam situasi tertentu</li>
+                <li><strong>C4 - Menganalisis</strong>: Memecah materi menjadi bagian-bagian dan menentukan hubungan</li>
+                <li><strong>C5 - Mengevaluasi</strong>: Membuat penilaian berdasarkan kriteria</li>
+                <li><strong>C6 - Mencipta</strong>: Menggabungkan elemen untuk membentuk sesuatu yang baru</li>
+            </ul>
+        </div>
+
+        <!-- B -->
+        <div class="content-block">
+            <div class="block-letter">B</div>
+            <h2 class="block-title">Jenis-Jenis Pengetahuan dalam Penilaian Kognitif</h2>
+            <p>
+                Berdasarkan Taksonomi Bloom Revisi, terdapat empat jenis pengetahuan yang dapat dinilai:
+            </p>
+
+            <h4>1. Pengetahuan Faktual</h4>
+            <p>
+                Pengetahuan tentang <strong>fakta-fakta dasar</strong> yang spesifik, seperti istilah, nama, tanggal, peristiwa, dan simbol.
+            </p>
+            <ul>
+                <li>Contoh: Ibukota Indonesia, rumus luas persegi, nama-nama planet</li>
+                <li>Tingkat berpikir: C1 (Mengingat)</li>
+            </ul>
+
+            <h4>2. Pengetahuan Konseptual</h4>
+            <p>
+                Pengetahuan tentang <strong>konsep, prinsip, dan hubungan</strong> antar konsep dalam suatu bidang.
+            </p>
+            <ul>
+                <li>Contoh: Konsep pecahan, prinsip hukum Newton, hubungan antara makanan dan kesehatan</li>
+                <li>Tingkat berpikir: C2 (Memahami) dan C4 (Menganalisis)</li>
+            </ul>
+
+            <h4>3. Pengetahuan Prosedural</h4>
+            <p>
+                Pengetahuan tentang <strong>cara melakukan sesuatu</strong>, metode, dan prosedur dalam menyelesaikan tugas.
+            </p>
+            <ul>
+                <li>Contoh: Langkah-langkah pembagian bersusun, cara menulis puisi, prosedur percobaan IPA</li>
+                <li>Tingkat berpikir: C3 (Menerapkan)</li>
+            </ul>
+
+            <h4>4. Pengetahuan Metakognitif</h4>
+            <p>
+                Pengetahuan tentang <strong>kognisi diri sendiri</strong>, kesadaran akan proses berpikir, dan strategi belajar.
+            </p>
+            <ul>
+                <li>Contoh: Siswa mengetahui cara belajar yang efektif, menyadari kelemahan dan kekuatan dirinya</li>
+                <li>Tingkat berpikir: C5 (Mengevaluasi) dan C6 (Mencipta)</li>
+            </ul>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis Pengetahuan</th>
+                            <th>Definisi</th>
+                            <th>Contoh di SD/MI</th>
+                            <th>Tingkat Berpikir</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Faktual</td>
+                            <td>Fakta dasar</td>
+                            <td>Nama ibu kota, simbol sila Pancasila</td>
+                            <td>C1 (Mengingat)</td>
+                        </tr>
+                        <tr>
+                            <td>Konseptual</td>
+                            <td>Konsep dan prinsip</td>
+                            <td>Konsep pecahan, siklus air</td>
+                            <td>C2, C4</td>
+                        </tr>
+                        <tr>
+                            <td>Prosedural</td>
+                            <td>Cara melakukan</td>
+                            <td>Langkah pembagian, cara menulis</td>
+                            <td>C3</td>
+                        </tr>
+                        <tr>
+                            <td>Metakognitif</td>
+                            <td>Kesadaran berpikir</td>
+                            <td>Strategi belajar, refleksi diri</td>
+                            <td>C5, C6</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- C -->
+        <div class="content-block">
+            <div class="block-letter">C</div>
+            <h2 class="block-title">Teknik Penilaian Kognitif</h2>
+            <p>
+                Berbagai teknik dapat digunakan untuk menilai pengetahuan siswa di SD/MI:
+            </p>
+
+            <h4>1. Tes Tertulis</h4>
+            <p>
+                Teknik penilaian yang paling umum digunakan untuk mengukur ranah kognitif. Bentuk-bentuk tes tertulis:
+            </p>
+            <ul>
+                <li><strong>Pilihan Ganda (PG)</strong> — siswa memilih satu jawaban benar dari beberapa pilihan</li>
+                <li><strong>Isian Singkat</strong> — siswa mengisi jawaban singkat berupa kata atau angka</li>
+                <li><strong>Uraian (Essay)</strong> — siswa menjawab dengan kalimat panjang dan terstruktur</li>
+                <li><strong>Menjodohkan</strong> — siswa memasangkan pernyataan dengan jawaban yang sesuai</li>
+                <li><strong>Benar-Salah</strong> — siswa menentukan pernyataan benar atau salah</li>
+            </ul>
+
+            <h4>2. Tes Lisan</h4>
+            <p>
+                Tes lisan dilakukan melalui <strong>tanya jawab langsung</strong> antara guru dan siswa. Sangat efektif untuk mengukur pemahaman konsep secara mendalam.
+            </p>
+
+            <h4>3. Penugasan (Tugas)</h4>
+            <p>
+                Pemberian tugas kepada siswa untuk dikerjakan di luar jam pembelajaran. Tugas dapat berupa:
+            </p>
+            <ul>
+                <li>Tugas individu (mengerjakan soal, membuat rangkuman)</li>
+                <li>Tugas kelompok (diskusi, proyek kecil)</li>
+                <li>Tugas proyek (penelitian sederhana, pembuatan karya)</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p>Dalam Kurikulum Merdeka, guru dianjurkan untuk menggunakan <strong>berbagai teknik penilaian</strong> secara bervariasi untuk mendapatkan gambaran yang utuh tentang kemampuan pengetahuan siswa.</p>
+            </div>
+        </div>
+
+        <!-- D -->
+        <div class="content-block">
+            <div class="block-letter">D</div>
+            <h2 class="block-title">Penyusunan Soal Kognitif yang Berkualitas</h2>
+            <p>
+                Penyusunan soal kognitif yang berkualitas memerlukan <strong>langkah-langkah sistematis</strong>:
+            </p>
+
+            <h4>1. Membuat Kisi-Kisi</h4>
+            <p>
+                Kisi-kisi adalah <strong>matriks</strong> yang memuat hubungan antara kompetensi dasar, indikator, dan butir soal. Kisi-kisi memastikan:
+            </p>
+            <ul>
+                <li>Cakupan materi yang seimbang</li>
+                <li>Distribusi tingkat kesulitan yang proporsional</li>
+                <li>Kesesuaian dengan indikator dan tujuan pembelajaran</li>
+            </ul>
+
+            <h4>2. Menentukan Tingkat Kesulitan Soal</h4>
+            <p>
+                Soal yang baik memiliki <strong>tingkat kesulitan yang bervariasi</strong>:
+            </p>
+            <ul>
+                <li><strong>Mudah (30%)</strong> — untuk mengukur pemahaman dasar</li>
+                <li><strong>Sedang (50%)</strong> — untuk mengukur kemampuan aplikasi dan analisis</li>
+                <li><strong>Sulit (20%)</strong> — untuk mengukur kemampuan berpikir tingkat tinggi</li>
+            </ul>
+
+            <h4>3. Menulis Soal Berdasarkan Kaidah</h4>
+            <p>
+                Soal ditulis dengan memperhatikan <strong>kaidah penulisan</strong> yang baik dan bahasa yang sesuai dengan tingkat perkembangan siswa SD/MI.
+            </p>
+
+            <h4>4. Melakukan Telaah Soal</h4>
+            <p>
+                Soal yang telah ditulis <strong>ditinjau</strong> oleh guru lain atau ahli untuk memastikan validitas isi.
+            </p>
+
+            <h4>5. Uji Coba dan Analisis</h4>
+            <p>
+                Soal <strong>diujicobakan</strong> pada sekelompok siswa untuk mengetahui validitas empiris, reliabilitas, tingkat kesulitan, dan daya beda.
+            </p>
+
+            <div class="highlight-box">
+                <p>Untuk guru SD/MI, uji coba soal dapat dilakukan secara sederhana dengan <strong>mencoba soal pada siswa yang setara</strong> sebelum digunakan secara resmi.</p>
+            </div>
+        </div>
+
+        <!-- E -->
+        <div class="content-block">
+            <div class="block-letter">E</div>
+            <h2 class="block-title">Soal HOTS (Higher Order Thinking Skills)</h2>
+            <p>
+                <strong>HOTS</strong> adalah kemampuan berpikir tingkat tinggi yang mencakup kemampuan menganalisis (C4), mengevaluasi (C5), dan mencipta (C6). Soal HOTS sangat dianjurkan dalam Kurikulum Merdeka.
+            </p>
+
+            <h4>Karakteristik Soal HOTS</h4>
+            <ul>
+                <li><strong>Berbasis masalah nyata</strong> — menggunakan konteks kehidupan sehari-hari</li>
+                <li><strong>Menuntut berpikir kritis</strong> — siswa harus menganalisis, mengevaluasi, atau mencipta</li>
+                <li><strong>Tidak rutin</strong> — siswa tidak bisa menjawab dengan hafalan saja</li>
+                <li><strong>Mengukur kemampuan multi-dimensi</strong> — melibatkan berbagai aspek pengetahuan</li>
+            </ul>
+
+            <h4>Contoh Soal HOTS untuk SD/MI</h4>
+            <div class="highlight-box">
+                <p><strong>Contoh Soal HOTS (Matematika Kelas 5):</strong><br>
+                "Pak Ahmad memiliki sebidang tanah berbentuk persegi panjang dengan panjang 15 m dan lebar 10 m. Ia ingin membuat taman di tengah tanah tersebut dengan luas 1/3 dari luas tanah. Jika di sekeliling taman akan dibuat jalan setapak, berapa meter panjang jalan setapak yang harus dibuat?"<br>
+                <em>(Mengukur: C4 - Menganalisis)</em></p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Contoh Soal HOTS (Bahasa Indonesia Kelas 6):</strong><br>
+                "Bacalah teks berikut: 'Sampah plastik menjadi masalah besar di Indonesia. Banyak sungai yang tercemar oleh sampah plastik. Pemerintah telah mengeluarkan berbagai kebijakan untuk mengurangi sampah plastik.' Berdasarkan teks tersebut, apa yang dapat kamu lakukan sebagai siswa untuk membantu mengurangi sampah plastik di lingkungan sekolahmu?"<br>
+                <em>(Mengukur: C5 - Mengevaluasi)</em></p>
+            </div>
+        </div>
+
+        <!-- F -->
+        <div class="content-block">
+            <div class="block-letter">F</div>
+            <h2 class="block-title">Analisis Butir Soal</h2>
+            <p>
+                <strong>Analisis butir soal</strong> adalah proses untuk mengetahui kualitas setiap butir soal berdasarkan data hasil uji coba. Aspek yang dianalisis:
+            </p>
+
+            <h4>1. Tingkat Kesulitan (Difficulty Index)</h4>
+            <p>
+                Mengukur <strong>seberapa mudah/sulit</strong> suatu soal. Dihitung dengan rumus:
+            </p>
+            <ul>
+                <li>P = Jumlah siswa menjawab benar / Jumlah total siswa</li>
+                <li>Kriteria: Mudah (P > 0,70), Sedang (0,30 ≤ P ≤ 0,70), Sulit (P < 0,30)</li>
+            </ul>
+
+            <h4>2. Daya Beda (Discrimination Index)</h4>
+            <p>
+                Mengukur <strong>kemampuan soal dalam membedakan</strong> siswa pandai dan kurang pandai.
+            </p>
+            <ul>
+                <li>D = (Kelompok atas menjawab benar - Kelompok bawah menjawab benar) / Jumlah siswa kelompok</li>
+                <li>Kriteria: Sangat Baik (D > 0,40), Baik (0,30 - 0,40), Cukup (0,20 - 0,30), Kurang (< 0,20)</li>
+            </ul>
+
+            <h4>3. Efektivitas Pengecoh (Distractor Analysis)</h4>
+            <p>
+                Mengukur <strong>seberapa baik pilihan jawaban salah</strong> (pengecoh) berfungsi. Pengecoh yang baik adalah yang dipilih oleh minimal 5% siswa.
+            </p>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indikator</th>
+                            <th>Rumus</th>
+                            <th>Kriteria Ideal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tingkat Kesulitan (P)</td>
+                            <td>P = JB / JS</td>
+                            <td>0,30 - 0,70</td>
+                        </tr>
+                        <tr>
+                            <td>Daya Beda (D)</td>
+                            <td>D = (KA - KB) / n</td>
+                            <td>D > 0,30</td>
+                        </tr>
+                        <tr>
+                            <td>Efektivitas Pengecoh</td>
+                            <td>% pemilih pengecoh</td>
+                            <td>Minimal 5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- G -->
+        <div class="content-block">
+            <div class="block-letter">G</div>
+            <h2 class="block-title">Implementasi Penilaian Kognitif di SD/MI</h2>
+            <p>
+                Berikut adalah panduan praktis bagi guru SD/MI dalam mengimplementasikan penilaian kognitif:
+            </p>
+
+            <h4>1. Perencanaan Penilaian Kognitif</h4>
+            <ul>
+                <li>Identifikasi <strong>kompetensi dasar dan indikator</strong> yang akan dinilai</li>
+                <li>Buat <strong>kisi-kisi</strong> soal yang mencakup semua indikator</li>
+                <li>Tentukan <strong>tingkat kesulitan</strong> yang bervariasi (30% mudah, 50% sedang, 20% sulit)</li>
+                <li>Siapkan <strong>kunci jawaban dan rubrik</strong> penilaian</li>
+            </ul>
+
+            <h4>2. Pelaksanaan Penilaian Kognitif</h4>
+            <ul>
+                <li>Laksanakan penilaian dalam <strong>suasana yang kondusif</strong></li>
+                <li>Berikan <strong>instruksi yang jelas</strong> kepada siswa</li>
+                <li>Pastikan <strong>kejujuran dan integritas</strong> dalam pelaksanaan</li>
+                <li>Lakukan pengawasan yang <strong>proporsional</strong></li>
+            </ul>
+
+            <h4>3. Pengolahan dan Analisis Hasil</h4>
+            <ul>
+                <li>Periksa hasil penilaian <strong>secara objektif</strong></li>
+                <li>Lakukan <strong>analisis butir soal</strong> untuk mengetahui kualitas soal</li>
+                <li>Identifikasi <strong>pola kesalahan</strong> siswa</li>
+                <li>Hitung <strong>tingkat ketuntasan</strong> siswa</li>
+            </ul>
+
+            <h4>4. Tindak Lanjut Hasil Penilaian</h4>
+            <ul>
+                <li>Berikan <strong>program remedial</strong> bagi siswa yang belum tuntas</li>
+                <li>Berikan <strong>program pengayaan</strong> bagi siswa yang sudah tuntas</li>
+                <li>Komunikasikan <strong>hasil penilaian</strong> kepada siswa dan orang tua</li>
+                <li>Gunakan hasil penilaian untuk <strong>memperbaiki pembelajaran</strong></li>
+            </ul>
+
+            <div class="quote-box">
+                "Penilaian kognitif yang baik tidak hanya mengukur apa yang diketahui siswa, tetapi juga membantu mereka berkembang menjadi pemikir yang kritis dan kreatif."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+        </div>
+
+        <!-- Important Points -->
+        <div class="important-points">
+            <h3><i class="fas fa-star"></i> Poin Penting untuk Dipahami</h3>
+            <ul>
+                <li>Pahami pengertian dan ruang lingkup penilaian pengetahuan (kognitif)</li>
+                <li>Kuasai Taksonomi Bloom Revisi dan tingkat berpikir (C1-C6)</li>
+                <li>Kenali 4 jenis pengetahuan: faktual, konseptual, prosedural, metakognitif</li>
+                <li>Pahami berbagai teknik penilaian kognitif (tes tertulis, lisan, penugasan)</li>
+                <li>Kuasai cara menyusun soal HOTS yang berkualitas</li>
+                <li>Pahami analisis butir soal (tingkat kesulitan, daya beda, pengecoh)</li>
+            </ul>
+        </div>
+
+        <!-- Formative Test -->
+        <div class="formative-test-section">
+            <h3><i class="fas fa-clipboard-check"></i> Uji Formatif Bab 11</h3>
+            <p>Uji pemahaman Anda terhadap materi Penilaian Pengetahuan (Kognitif) melalui soal-soal formatif yang telah disiapkan.</p>
+            <a href="uji-formatif-11.html" class="btn-test">
+                <i class="fas fa-play-circle"></i> Kerjakan Uji Formatif
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="10.html" class="nav-btn">
+                <div class="nav-btn-icon"><i class="fas fa-arrow-left"></i></div>
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Sebelumnya</div>
+                    <div class="nav-btn-title">Bab 10 ←</div>
+                </div>
+            </a>
+            <a href="12.html" class="nav-btn next">
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Selanjutnya</div>
+                    <div class="nav-btn-title">Bab 12 →</div>
+                </div>
+                <div class="nav-btn-icon"><i class="fas fa-arrow-right"></i></div>
+            </a>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Evaluasi & Penilaian Pembelajaran SD/MI</h3>
+                <p>Buku referensi akademik untuk mahasiswa, guru, dan praktisi pendidikan dasar dalam memahami konsep dan implementasi evaluasi pembelajaran yang efektif.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi Buku</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#tentang">Tentang Penulis</a></li>
+                    <li><a href="index.html#bab">Daftar Bab</a></li>
+                    <li><a href="index.html#keunggulan">Keunggulan</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Daftar Bab</h4>
+                <ul>
+                    <li><a href="1.html">Bab 1 - Konsep Dasar</a></li>
+                    <li><a href="2.html">Bab 2 - Penilaian Pembelajaran</a></li>
+                    <li><a href="3.html">Bab 3 - Fungsi & Tujuan</a></li>
+                    <li><a href="4.html">Bab 4 - Prinsip Evaluasi</a></li>
+                    <li><a href="5.html">Bab 5 - Asesmen Diagnostik</a></li>
+                    <li><a href="6.html">Bab 6 - Asesmen Formatif</a></li>
+                    <li><a href="7.html">Bab 7 - Asesmen Sumatif</a></li>
+                    <li><a href="8.html">Bab 8 - UTS</a></li>
+                    <li><a href="9.html">Bab 9 - Teknik & Instrumen</a></li>
+                    <li><a href="10.html">Bab 10 - Penilaian Sikap</a></li>
+                    <li><a href="11.html">Bab 11 - Penilaian Pengetahuan</a></li>
+                    <li><a href="index.html#bab">Lihat Semua →</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wiwin Arbaini Wahyuningsih, M.Pd. — Evaluasi dan Penilaian Pembelajaran SD/MI</p>
+            <p><i class="fas fa-envelope"></i> wiwin721004@gmail.com | <i class="fas fa-university"></i> PGMI</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

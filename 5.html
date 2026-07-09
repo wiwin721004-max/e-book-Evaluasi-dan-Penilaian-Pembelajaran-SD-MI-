@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 5 - Asesmen Diagnostik dalam Pembelajaran | Evaluasi dan Penilaian Pembelajaran SD/MI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --dark: #1a1a2e;
+            --dark-lighter: #16213e;
+            --dark-card: #0f3460;
+            --white: #ffffff;
+            --cream: #f8f4e8;
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 46, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .chapter-header {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 50px 80px;
+            position: relative;
+            text-align: center;
+        }
+
+        .chapter-header-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .chapter-number-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            opacity: 0.85;
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .chapter-breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .breadcrumb-link {
+            padding: 10px 22px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            padding: 80px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 70px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(15, 52, 96, 0.3));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .content-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+        }
+
+        .block-letter {
+            display: inline-block;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .content-block h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin: 25px 0 15px;
+            padding-left: 15px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .content-block ul, .content-block ol {
+            margin: 15px 0 20px 25px;
+            color: var(--text-light);
+        }
+
+        .content-block li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .content-block ul li::marker {
+            color: var(--gold);
+        }
+
+        .content-block ol li::marker {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '\f0eb';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box p {
+            color: var(--gold-light) !important;
+            font-style: italic;
+        }
+
+        .quote-box {
+            background: rgba(15, 52, 96, 0.4);
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .quote-box .quote-author {
+            display: block;
+            margin-top: 10px;
+            color: var(--gold);
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(15, 52, 96, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .content-table th {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            padding: 15px;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .content-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-light);
+        }
+
+        .content-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .important-points {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(192, 57, 43, 0.05));
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .important-points h3 {
+            font-family: 'Playfair Display', serif;
+            color: #e74c3c;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-points ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .important-points li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: var(--text-light);
+            border-bottom: 1px solid rgba(231, 76, 60, 0.1);
+        }
+
+        .important-points li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #e74c3c;
+        }
+
+        .important-points li:last-child {
+            border-bottom: none;
+        }
+
+        .formative-test-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .formative-test-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .formative-test-section p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-test {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-test:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 60px 0 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 52, 96, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-btn-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-btn-text {
+            flex: 1;
+        }
+
+        .nav-btn-label {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-btn.next {
+            text-align: right;
+            flex-direction: row-reverse;
+        }
+
+        .footer {
+            padding: 60px 50px 30px;
+            background: rgba(10, 10, 20, 0.8);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chapter-header {
+                padding: 120px 20px 60px;
+            }
+
+            .chapter-number-big {
+                font-size: 5rem;
+            }
+
+            .chapter-title {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 40px 20px;
+            }
+
+            .content-block {
+                padding: 25px 20px;
+            }
+
+            .block-title {
+                font-size: 1.4rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn.next {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 65%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 92%; animation-delay: 5s;"></div>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">EPPI SD/MI</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#keunggulan">Keunggulan</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="chapter-header">
+        <div class="chapter-header-content">
+            <div class="chapter-badge">Bab 5 dari 16</div>
+            <div class="chapter-number-big">05</div>
+            <h1 class="chapter-title">Asesmen Diagnostik dalam Pembelajaran</h1>
+            <p class="chapter-subtitle">
+                Memahami konsep, tujuan, jenis, dan implementasi asesmen diagnostik dalam pembelajaran di SD/MI. Asesmen diagnostik sebagai alat pemetaan awal untuk merancang pembelajaran yang efektif dan berdiferensiasi.
+            </p>
+            <div class="chapter-breadcrumb">
+                <a href="index.html" class="breadcrumb-link"><i class="fas fa-home"></i> Beranda</a>
+                <a href="index.html#bab" class="breadcrumb-link"><i class="fas fa-list"></i> Daftar Bab</a>
+                <a href="uji-formatif-5.html" class="breadcrumb-link"><i class="fas fa-clipboard-check"></i> Uji Formatif</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+
+        <!-- A -->
+        <div class="content-block">
+            <div class="block-letter">A</div>
+            <h2 class="block-title">Pengertian Asesmen Diagnostik</h2>
+            <p>
+                <strong>Asesmen diagnostik</strong> adalah proses penilaian yang dilakukan pada awal pembelajaran untuk mengidentifikasi kemampuan awal, kekuatan, kelemahan, serta kebutuhan belajar peserta didik. Asesmen ini berfungsi sebagai <strong>peta jalan</strong> bagi guru dalam merancang pembelajaran yang sesuai dengan karakteristik dan kebutuhan siswa.
+            </p>
+
+            <div class="quote-box">
+                "Asesmen diagnostik adalah kunci untuk membuka pintu pembelajaran yang bermakna. Tanpa mengetahui di mana posisi siswa saat ini, guru akan kesulitan membawa mereka ke tujuan yang diinginkan."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+
+            <p>
+                Dalam Kurikulum Merdeka, asesmen diagnostik menjadi salah satu komponen penting yang harus dilakukan oleh guru sebelum memulai proses pembelajaran. Tujuannya adalah untuk memetakan kompetensi siswa sehingga guru dapat merancang pembelajaran yang <strong>berdiferensiasi</strong> sesuai dengan tingkat kemampuan masing-masing siswa.
+            </p>
+
+            <h4>Perbedaan Asesmen Diagnostik dengan Asesmen Lainnya</h4>
+            <ul>
+                <li><strong>Asesmen Diagnostik:</strong> Dilakukan di awal pembelajaran untuk mengetahui kemampuan awal siswa</li>
+                <li><strong>Asesmen Formatif:</strong> Dilakukan selama proses pembelajaran untuk memantau kemajuan</li>
+                <li><strong>Asesmen Sumatif:</strong> Dilakukan di akhir pembelajaran untuk mengukur pencapaian hasil</li>
+            </ul>
+        </div>
+
+        <!-- B -->
+        <div class="content-block">
+            <div class="block-letter">B</div>
+            <h2 class="block-title">Tujuan dan Fungsi Asesmen Diagnostik</h2>
+            <p>
+                Asesmen diagnostik memiliki beberapa tujuan dan fungsi strategis dalam pembelajaran di SD/MI:
+            </p>
+
+            <h4>1. Mengidentifikasi Kemampuan Awal Siswa</h4>
+            <p>
+                Asesmen diagnostik membantu guru mengetahui sejauh mana siswa telah menguasai materi prasyarat yang diperlukan untuk mempelajari materi baru.
+            </p>
+
+            <h4>2. Memetakan Kekuatan dan Kelemahan Siswa</h4>
+            <p>
+                Guru dapat mengidentifikasi area di mana siswa sudah kuat dan area di mana siswa masih membutuhkan bantuan atau pendampingan.
+            </p>
+
+            <h4>3. Menentukan Kebutuhan Belajar Siswa</h4>
+            <p>
+                Berdasarkan hasil asesmen diagnostik, guru dapat menentukan jenis bantuan, metode, dan pendekatan yang paling sesuai untuk setiap siswa.
+            </p>
+
+            <h4>4. Merancang Pembelajaran yang Berdiferensiasi</h4>
+            <p>
+                Hasil asesmen diagnostik menjadi dasar bagi guru untuk merancang pembelajaran yang berbeda-beda (diferensiasi) sesuai dengan tingkat kemampuan siswa.
+            </p>
+
+            <h4>5. Mengidentifikasi Siswa yang Membutuhkan Perhatian Khusus</h4>
+            <p>
+                Asesmen diagnostik membantu guru mendeteksi secara dini siswa yang mungkin mengalami kesulitan belajar atau memiliki kebutuhan khusus.
+            </p>
+
+            <div class="highlight-box">
+                <p>Di SD/MI, asesmen diagnostik sangat penting karena siswa pada jenjang ini memiliki tingkat kesiapan dan latar belakang yang sangat beragam. Tanpa asesmen diagnostik, guru akan kesulitan memberikan pembelajaran yang tepat sasaran.</p>
+            </div>
+        </div>
+
+        <!-- C -->
+        <div class="content-block">
+            <div class="block-letter">C</div>
+            <h2 class="block-title">Jenis-Jenis Asesmen Diagnostik</h2>
+            <p>
+                Dalam Kurikulum Merdeka, asesmen diagnostik dibedakan menjadi dua jenis utama:
+            </p>
+
+            <h4>1. Asesmen Diagnostik Non-Kognitif</h4>
+            <p>
+                Asesmen yang bertujuan untuk mengetahui <strong>aspek psikologis dan sosial-emosional</strong> siswa, meliputi:
+            </p>
+            <ul>
+                <li><strong>Kesejahteraan psikologis</strong> — tingkat stres, kecemasan, dan kebahagiaan siswa</li>
+                <li><strong>Motivasi belajar</strong> — sejauh mana siswa termotivasi untuk belajar</li>
+                <li><strong>Minat dan bakat</strong> — bidang yang diminati dan dikuasai siswa</li>
+                <li><strong>Hubungan sosial</strong> — interaksi siswa dengan teman dan guru</li>
+                <li><strong>Kondisi keluarga</strong> — dukungan dan lingkungan di rumah</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p>Asesmen diagnostik non-kognitif dapat dilakukan melalui observasi, wawancara, angket sederhana, atau gambar ekspresif. Di SD/MI, pendekatan yang menyenangkan dan tidak menekan sangat dianjurkan.</p>
+            </div>
+
+            <h4>2. Asesmen Diagnostik Kognitif</h4>
+            <p>
+                Asesmen yang bertujuan untuk mengetahui <strong>tingkat penguasaan materi dan kemampuan akademik</strong> siswa, meliputi:
+            </p>
+            <ul>
+                <li><strong>Pengetahuan prasyarat</strong> — penguasaan materi yang menjadi dasar untuk materi baru</li>
+                <li><strong>Kemampuan berpikir</strong> — tingkat kemampuan kognitif siswa (mengingat, memahami, menerapkan, dll.)</li>
+                <li><strong>Kesulitan belajar spesifik</strong> — identifikasi area yang menjadi kelemahan siswa</li>
+                <li><strong>Gaya belajar</strong> — preferensi siswa dalam menerima dan memproses informasi</li>
+            </ul>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Non-Kognitif</th>
+                            <th>Kognitif</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fokus</strong></td>
+                            <td>Aspek psikologis, sosial, emosional</td>
+                            <td>Aspek akademik, pengetahuan, kemampuan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contoh Instrumen</strong></td>
+                            <td>Angket, observasi, wawancara</td>
+                            <td>Tes tulis, tes lisan, penugasan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tujuan</strong></td>
+                            <td>Memahami kondisi siswa secara holistik</td>
+                            <td>Mengetahui tingkat penguasaan materi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Waktu Pelaksanaan</strong></td>
+                            <td>Awal semester atau awal tahun</td>
+                            <td>Awal semester atau awal bab</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- D -->
+        <div class="content-block">
+            <div class="block-letter">D</div>
+            <h2 class="block-title">Langkah-Langkah Pelaksanaan Asesmen Diagnostik</h2>
+            <p>
+                Guru SD/MI perlu melaksanakan asesmen diagnostik secara sistematis agar hasilnya dapat digunakan secara optimal. Berikut langkah-langkahnya:
+            </p>
+
+            <h4>1. Perencanaan</h4>
+            <ul>
+                <li>Menentukan tujuan asesmen diagnostik (apa yang ingin diketahui)</li>
+                <li>Memilih jenis asesmen (non-kognitif, kognitif, atau keduanya)</li>
+                <li>Menyusun instrumen asesmen yang sesuai dengan karakteristik siswa SD/MI</li>
+                <li>Menentukan waktu pelaksanaan yang tepat</li>
+            </ul>
+
+            <h4>2. Pelaksanaan</h4>
+            <ul>
+                <li>Memberikan penjelasan kepada siswa tentang tujuan asesmen</li>
+                <li>Menciptakan suasana yang nyaman dan tidak menekan</li>
+                <li>Melaksanakan asesmen sesuai dengan prosedur yang telah ditentukan</li>
+                <li>Mencatat hasil asesmen secara sistematis</li>
+            </ul>
+
+            <h4>3. Analisis Hasil</h4>
+            <ul>
+                <li>Mengolah dan menginterpretasikan data hasil asesmen</li>
+                <li>Mengidentifikasi pola-pola yang muncul (kekuatan dan kelemahan siswa)</li>
+                <li>Mengelompokkan siswa berdasarkan tingkat kemampuan atau kebutuhan</li>
+                <li>Menentukan tindak lanjut yang tepat untuk setiap kelompok siswa</li>
+            </ul>
+
+            <h4>4. Tindak Lanjut</h4>
+            <ul>
+                <li>Merancang pembelajaran berdiferensiasi berdasarkan hasil asesmen</li>
+                <li>Menyiapkan materi dan sumber belajar yang sesuai dengan tingkat siswa</li>
+                <li>Menentukan strategi dan metode yang tepat untuk setiap kelompok</li>
+                <li>Melakukan evaluasi dan revisi terhadap rencana pembelajaran</li>
+            </ul>
+
+            <div class="quote-box">
+                "Asesmen diagnostik bukanlah tujuan akhir, tetapi awal dari perjalanan pembelajaran yang bermakna. Hasilnya harus menjadi kompas yang menuntun guru dalam merancang setiap langkah pembelajaran."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+        </div>
+
+        <!-- E -->
+        <div class="content-block">
+            <div class="block-letter">E</div>
+            <h2 class="block-title">Implementasi Asesmen Diagnostik di SD/MI</h2>
+            <p>
+                Berikut adalah panduan praktis bagi guru SD/MI dalam mengimplementasikan asesmen diagnostik:
+            </p>
+
+            <h4>1. Asesmen Diagnostik Non-Kognitif di SD/MI</h4>
+            <ul>
+                <li>Gunakan <strong>kuesioner sederhana</strong> dengan gambar atau simbol yang mudah dipahami</li>
+                <li>Lakukan <strong>observasi</strong> terhadap perilaku dan interaksi siswa di kelas</li>
+                <li>Adakan <strong>perbincangan santai</strong> (wawancara informal) dengan siswa</li>
+                <li>Gunakan <strong>teknik menggambar</strong> atau bercerita untuk mengekspresikan perasaan</li>
+                <li>Libatkan <strong>orang tua</strong> melalui komunikasi untuk mengetahui kondisi di rumah</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p>Contoh: Guru dapat meminta siswa menggambar "keluargaku" atau "saat aku senang" untuk mengetahui kondisi psikologis dan sosial siswa secara tidak langsung.</p>
+            </div>
+
+            <h4>2. Asesmen Diagnostik Kognitif di SD/MI</h4>
+            <ul>
+                <li>Gunakan <strong>tes sederhana</strong> yang mengukur pengetahuan prasyarat</li>
+                <li>Buat soal dengan <strong>bahasa yang mudah dipahami</strong> oleh siswa SD</li>
+                <li>Gunakan berbagai bentuk soal (pilihan ganda, isian, uraian singkat)</li>
+                <li>Sertakan <strong>soal bertingkat</strong> untuk mengukur berbagai level kemampuan</li>
+                <li>Lakukan <strong>analisis hasil</strong> untuk mengidentifikasi kesulitan belajar spesifik</li>
+            </ul>
+
+            <h4>3. Contoh Instrumen Asesmen Diagnostik SD/MI</h4>
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis</th>
+                            <th>Contoh Instrumen</th>
+                            <th>Cara Pelaksanaan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Non-Kognitif</td>
+                            <td>"Sekarang, bagaimana perasaanmu?" (dengan pilihan gambar emotikon)</td>
+                            <td>Siswa memilih emotikon yang sesuai dengan perasaannya</td>
+                        </tr>
+                        <tr>
+                            <td>Non-Kognitif</td>
+                            <td>"Apa yang paling kamu sukai di sekolah?"</td>
+                            <td>Wawancara singkat atau tulisan bebas</td>
+                        </tr>
+                        <tr>
+                            <td>Kognitif</td>
+                            <td>Soal prasyarat matematika (operasi hitung dasar)</td>
+                            <td>Tes tulis singkat (10-15 menit)</td>
+                        </tr>
+                        <tr>
+                            <td>Kognitif</td>
+                            <td>Soal prasyarat Bahasa Indonesia (membaca pemahaman)</td>
+                            <td>Tes tulis dengan teks pendek</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>4. Pengelompokan Siswa Berdasarkan Hasil Asesmen</h4>
+            <ul>
+                <li><strong>Kelompok Mahir:</strong> Siswa yang sudah menguasai materi prasyarat dengan baik → diberikan pengayaan</li>
+                <li><strong>Kelompok Berkembang:</strong> Siswa yang cukup menguasai materi prasyarat → diberikan pendalaman</li>
+                <li><strong>Kelompok Pemula:</strong> Siswa yang belum menguasai materi prasyarat → diberikan bimbingan dan remedial</li>
+            </ul>
+        </div>
+
+        <!-- F -->
+        <div class="content-block">
+            <div class="block-letter">F</div>
+            <h2 class="block-title">Asesmen Diagnostik dalam Kurikulum Merdeka</h2>
+            <p>
+                Dalam Kurikulum Merdeka, asesmen diagnostik memiliki posisi yang sangat strategis. Beberapa hal penting terkait asesmen diagnostik dalam Kurikulum Merdeka:
+            </p>
+
+            <h4>1. Wajib Dilaksanakan di Awal Tahun Ajaran</h4>
+            <p>
+                Guru diwajibkan melakukan asesmen diagnostik di awal tahun ajaran untuk memetakan kemampuan dan kebutuhan siswa sebagai dasar perencanaan pembelajaran.
+            </p>
+
+            <h4>2. Dasar Pembelajaran Berdiferensiasi</h4>
+            <p>
+                Hasil asesmen diagnostik menjadi dasar utama dalam merancang pembelajaran berdiferensiasi yang menyesuaikan dengan tingkat kemampuan, minat, dan gaya belajar siswa.
+            </p>
+
+            <h4>3. Integrasi dengan Asesmen Formatif</h4>
+            <p>
+                Asesmen diagnostik tidak hanya dilakukan di awal, tetapi juga dapat dilakukan secara berkala (terintegrasi dengan asesmen formatif) untuk memantau perkembangan siswa.
+            </p>
+
+            <h4>4. Fleksibilitas Instrumen</h4>
+            <p>
+                Guru diberikan kebebasan untuk mengembangkan instrumen asesmen diagnostik yang sesuai dengan konteks, karakteristik siswa, dan kondisi sekolah.
+            </p>
+
+            <div class="highlight-box">
+                <p>Kurikulum Merdeka menekankan bahwa asesmen diagnostik bukan untuk memberi label pada siswa, tetapi untuk membantu guru memahami siswa secara lebih baik dan merancang pembelajaran yang lebih bermakna.</p>
+            </div>
+        </div>
+
+        <!-- Important Points -->
+        <div class="important-points">
+            <h3><i class="fas fa-star"></i> Poin Penting untuk Dipahami</h3>
+            <ul>
+                <li>Pahami pengertian dan tujuan asesmen diagnostik dalam pembelajaran</li>
+                <li>Kuasai perbedaan asesmen diagnostik non-kognitif dan kognitif</li>
+                <li>Pahami langkah-langkah pelaksanaan asesmen diagnostik secara sistematis</li>
+                <li>Mampu mengimplementasikan asesmen diagnostik di SD/MI dengan instrumen yang sesuai</li>
+                <li>Pahami peran asesmen diagnostik dalam Kurikulum Merdeka dan pembelajaran berdiferensiasi</li>
+                <li>Siapkan contoh konkret instrumen asesmen diagnostik untuk SD/MI</li>
+            </ul>
+        </div>
+
+        <!-- Formative Test -->
+        <div class="formative-test-section">
+            <h3><i class="fas fa-clipboard-check"></i> Uji Formatif Bab 5</h3>
+            <p>Uji pemahaman Anda terhadap materi Asesmen Diagnostik dalam Pembelajaran melalui soal-soal formatif yang telah disiapkan.</p>
+            <a href="uji-formatif-5.html" class="btn-test">
+                <i class="fas fa-play-circle"></i> Kerjakan Uji Formatif
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="4.html" class="nav-btn">
+                <div class="nav-btn-icon"><i class="fas fa-arrow-left"></i></div>
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Sebelumnya</div>
+                    <div class="nav-btn-title">Bab 4 ←</div>
+                </div>
+            </a>
+            <a href="6.html" class="nav-btn next">
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Selanjutnya</div>
+                    <div class="nav-btn-title">Bab 6 →</div>
+                </div>
+                <div class="nav-btn-icon"><i class="fas fa-arrow-right"></i></div>
+            </a>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Evaluasi & Penilaian Pembelajaran SD/MI</h3>
+                <p>Buku referensi akademik untuk mahasiswa, guru, dan praktisi pendidikan dasar dalam memahami konsep dan implementasi evaluasi pembelajaran yang efektif.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi Buku</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#tentang">Tentang Penulis</a></li>
+                    <li><a href="index.html#bab">Daftar Bab</a></li>
+                    <li><a href="index.html#keunggulan">Keunggulan</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Daftar Bab</h4>
+                <ul>
+                    <li><a href="1.html">Bab 1 - Konsep Dasar</a></li>
+                    <li><a href="2.html">Bab 2 - Penilaian Pembelajaran</a></li>
+                    <li><a href="3.html">Bab 3 - Fungsi & Tujuan</a></li>
+                    <li><a href="4.html">Bab 4 - Prinsip Evaluasi</a></li>
+                    <li><a href="5.html">Bab 5 - Asesmen Diagnostik</a></li>
+                    <li><a href="index.html#bab">Lihat Semua →</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wiwin Arbaini Wahyuningsih, M.Pd. — Evaluasi dan Penilaian Pembelajaran SD/MI</p>
+            <p><i class="fas fa-envelope"></i> wiwin721004@gmail.com | <i class="fas fa-university"></i> PGMI</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

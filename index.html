@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi dan Penilaian Pembelajaran SD/MI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --dark: #1a1a2e;
+            --dark-lighter: #16213e;
+            --dark-card: #0f3460;
+            --white: #ffffff;
+            --cream: #f8f4e8;
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 46, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 50px 80px;
+            position: relative;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1400px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .hero-author {
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .hero-homebase {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Book Cover */
+        .hero-book {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 1s ease;
+            perspective: 1000px;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .book-3d {
+            position: relative;
+            width: 350px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: bookFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes bookFloat {
+            0%, 100% { transform: rotateY(-15deg) rotateX(5deg); }
+            50% { transform: rotateY(-10deg) rotateX(3deg) translateY(-10px); }
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 100%;
+            border-radius: 5px 15px 15px 5px;
+            overflow: hidden;
+            box-shadow: 
+                -20px 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .book-spine {
+            position: absolute;
+            top: 0;
+            left: -30px;
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(to right, #8B6914, var(--gold-dark));
+            transform: rotateY(90deg);
+            transform-origin: right;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .book-shadow {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 20px;
+            background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
+            filter: blur(10px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 60px 50px;
+            background: rgba(15, 52, 96, 0.3);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--white), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .author-photo {
+            position: relative;
+        }
+
+        .author-photo img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .author-photo::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .author-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .author-info .credentials {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .author-info .email {
+            font-size: 0.95rem;
+            color: var(--gold-light);
+            margin-bottom: 25px;
+        }
+
+        .author-info .email a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .author-info .email a:hover {
+            color: var(--gold);
+        }
+
+        .author-bio {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            opacity: 0.9;
+        }
+
+        /* Chapters Section */
+        .chapters-section {
+            padding: 100px 50px;
+            background: rgba(15, 52, 96, 0.2);
+        }
+
+        .chapters-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .chapter-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 52, 96, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .chapter-card:hover::before {
+            left: 100%;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .chapter-number {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .chapter-card.exam .chapter-number {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .chapter-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        .chapter-card:hover .chapter-info h4 {
+            color: var(--gold);
+        }
+
+        .chapter-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        .chapter-arrow {
+            margin-left: auto;
+            color: var(--gold);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .chapter-card:hover .chapter-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(15, 52, 96, 0.3));
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--white), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 50px 30px;
+            background: rgba(10, 10, 20, 0.8);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .author-photo {
+                display: flex;
+                justify-content: center;
+            }
+
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .book-3d {
+                width: 250px;
+                height: 360px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        /* Animation on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+
+    <!-- Floating Particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 35%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 65%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 75%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 85%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 95%; animation-delay: 4.5s;"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand">EPPI SD/MI</a>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#bab">Daftar Bab</a></li>
+            <li><a href="#keunggulan">Keunggulan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">Buku Akademik</div>
+                <h1 class="hero-title">Evaluasi dan Penilaian Pembelajaran SD/MI</h1>
+                <p class="hero-author">
+                    <i class="fas fa-pen-fancy"></i> Wiwin Arbaini Wahyuningsih, M.Pd.
+                </p>
+                <p class="hero-homebase">
+                    <i class="fas fa-university"></i> Homebase: PGMI
+                </p>
+                <p class="hero-description">
+                    Buku komprehensif yang membahas secara mendalam konsep, prinsip, teknik, dan instrumen evaluasi serta penilaian pembelajaran di tingkat Sekolah Dasar dan Madrasah Ibtidaiyah. Dirancang untuk mahasiswa, guru, dan praktisi pendidikan.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#bab" class="btn-primary">Lihat Daftar Bab</a>
+                    <a href="#tentang" class="btn-secondary">Tentang Penulis</a>
+                </div>
+            </div>
+            <div class="hero-book">
+                <div class="book-3d">
+                    <div class="book-cover">
+                        <!-- GANTI GAMBAR COVER DI SINI -->
+                        <!-- Nama file: cover-buku.png -->
+                        <img src="cover-buku.png" alt="Cover Buku Evaluasi dan Penilaian Pembelajaran SD/MI">
+                    </div>
+                    <div class="book-spine"></div>
+                    <div class="book-shadow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">16</div>
+                <div class="stat-label">Total Bab</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">14</div>
+                <div class="stat-label">Materi Inti</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Ujian (UTS & UAS)</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">SD/MI</div>
+                <div class="stat-label">Jenjang Pendidikan</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="tentang">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Tentang Penulis</div>
+            <h2 class="section-title">Sang Penulis</h2>
+            <p class="section-subtitle">Mengenal lebih dekat penulis buku yang berdedikasi dalam dunia pendidikan dasar</p>
+        </div>
+        <div class="about-grid">
+            <div class="author-photo animate-on-scroll">
+                <!-- GANTI GAMBAR PENULIS DI SINI -->
+                <!-- Nama file: photo-penulis.jpg -->
+                <img src="photo-penulis.jpg" alt="Wiwin Arbaini Wahyuningsih, M.Pd.">
+            </div>
+            <div class="author-info animate-on-scroll">
+                <h3>Wiwin Arbaini Wahyuningsih, M.Pd.</h3>
+                <p class="credentials"><i class="fas fa-graduation-cap"></i> Magister Pendidikan (M.Pd.)</p>
+                <p class="credentials"><i class="fas fa-university"></i> Homebase: PGMI (Pendidikan Guru Madrasah Ibtidaiyah)</p>
+                <p class="email"><i class="fas fa-envelope"></i> Email: <a href="mailto:wiwin721004@gmail.com">wiwin721004@gmail.com</a></p>
+                <p class="author-bio">
+                    Beliau adalah seorang akademisi dan praktisi pendidikan yang berfokus pada bidang Pendidikan Guru Madrasah Ibtidaiyah (PGMI). Dengan pengalaman dan keahlian di bidang evaluasi dan penilaian pembelajaran, beliau menuangkan pemikirannya dalam buku ini sebagai panduan komprehensif bagi para mahasiswa keguruan, guru SD/MI, serta praktisi pendidikan dasar. Buku ini diharapkan dapat menjadi referensi utama dalam memahami konsep, prinsip, dan implementasi evaluasi pembelajaran yang efektif di tingkat sekolah dasar.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapters Section -->
+    <section class="chapters-section" id="bab">
+        <div class="chapters-container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag">Isi Buku</div>
+                <h2 class="section-title">Daftar Bab</h2>
+                <p class="section-subtitle">16 bab yang membahas secara menyeluruh tentang evaluasi dan penilaian pembelajaran di SD/MI</p>
+            </div>
+            <div class="chapters-grid">
+                <!-- Bab 1 -->
+                <a href="1.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">1</div>
+                    <div class="chapter-info">
+                        <h4>Konsep Dasar Evaluasi Pembelajaran</h4>
+                        <p>Pengertian, ruang lingkup, dan hubungan evaluasi, pengukuran, dan penilaian</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 2 -->
+                <a href="2.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">2</div>
+                    <div class="chapter-info">
+                        <h4>Konsep Dasar Penilaian Pembelajaran</h4>
+                        <p>Definisi, jenis-jenis penilaian, dan perbedaan penilaian dengan evaluasi</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 3 -->
+                <a href="3.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">3</div>
+                    <div class="chapter-info">
+                        <h4>Fungsi dan Tujuan Evaluasi Pembelajaran</h4>
+                        <p>Fungsi selektif, diagnostik, penempatan, pengukur keberhasilan, dan tujuan evaluasi</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 4 -->
+                <a href="4.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">4</div>
+                    <div class="chapter-info">
+                        <h4>Prinsip-Prinsip Evaluasi Pembelajaran</h4>
+                        <p>Prinsip keseluruhan, kesinambungan, objektivitas, dan keterpaduan dalam evaluasi</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 5 -->
+                <a href="5.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">5</div>
+                    <div class="chapter-info">
+                        <h4>Asesmen Diagnostik dalam Pembelajaran</h4>
+                        <p>Asesmen diagnostik non-kognitif dan kognitif untuk memetakan kemampuan peserta didik</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 6 -->
+                <a href="6.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">6</div>
+                    <div class="chapter-info">
+                        <h4>Asesmen Formatif dalam Pembelajaran</h4>
+                        <p>Implementasi asesmen formatif untuk meningkatkan kualitas proses pembelajaran</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 7 -->
+                <a href="7.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">7</div>
+                    <div class="chapter-info">
+                        <h4>Asesmen Sumatif dalam Pembelajaran</h4>
+                        <p>Asesmen sumatif sebagai penentuan kelulusan dan pencapaian hasil belajar</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 8 - UTS -->
+                <a href="8.html" target="_blank" class="chapter-card exam animate-on-scroll">
+                    <div class="chapter-number">8</div>
+                    <div class="chapter-info">
+                        <h4>Ujian Tengah Semester (UTS)</h4>
+                        <p>Evaluasi pencapaian kompetensi peserta didik pada tengah semester</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 9 -->
+                <a href="9.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">9</div>
+                    <div class="chapter-info">
+                        <h4>Teknik dan Instrumen Penilaian</h4>
+                        <p>Macam-macam teknik penilaian dan penyusunan instrumen yang valid dan reliabel</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 10 -->
+                <a href="10.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">10</div>
+                    <div class="chapter-info">
+                        <h4>Penilaian Sikap (Afektif)</h4>
+                        <p>Teknik penilaian sikap: observasi, penilaian diri, dan penilaian antarteman</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 11 -->
+                <a href="11.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">11</div>
+                    <div class="chapter-info">
+                        <h4>Penilaian Pengetahuan (Kognitif)</h4>
+                        <p>Penyusunan soal tes tertulis, lisan, dan penugasan berdasarkan taksonomi Bloom</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 12 -->
+                <a href="12.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">12</div>
+                    <div class="chapter-info">
+                        <h4>Penilaian Keterampilan (Psikomotorik)</h4>
+                        <p>Penilaian kinerja, proyek, produk, dan portofolio untuk mengukur keterampilan siswa</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 13 -->
+                <a href="13.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">13</div>
+                    <div class="chapter-info">
+                        <h4>Pengolahan dan Analisis Hasil Penilaian</h4>
+                        <p>Teknik pengolahan skor, analisis butir soal, dan interpretasi hasil penilaian</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 14 -->
+                <a href="14.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">14</div>
+                    <div class="chapter-info">
+                        <h4>Pelaporan Hasil Evaluasi Pembelajaran</h4>
+                        <p>Penyusunan rapor, deskripsi capaian kompetensi, dan komunikasi hasil kepada pemangku kepentingan</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 15 -->
+                <a href="15.html" target="_blank" class="chapter-card animate-on-scroll">
+                    <div class="chapter-number">15</div>
+                    <div class="chapter-info">
+                        <h4>Tindak Lanjut Hasil Evaluasi Pembelajaran</h4>
+                        <p>Program remedial, pengayaan, dan perbaikan proses pembelajaran berbasis hasil evaluasi</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <!-- Bab 16 - UAS -->
+                <a href="16.html" target="_blank" class="chapter-card exam animate-on-scroll">
+                    <div class="chapter-number">16</div>
+                    <div class="chapter-info">
+                        <h4>Ujian Akhir Semester (UAS)</h4>
+                        <p>Evaluasi akhir semester sebagai pengukuran pencapaian kompetensi secara menyeluruh</p>
+                    </div>
+                    <div class="chapter-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="keunggulan">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Keunggulan</div>
+            <h2 class="section-title">Mengapa Buku Ini?</h2>
+            <p class="section-subtitle">Buku ini dirancang khusus untuk memenuhi kebutuhan evaluasi pembelajaran di era kurikulum modern</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                <h3>Komprehensif & Sistematis</h3>
+                <p>Materi disajikan secara runtut dari konsep dasar hingga implementasi, memudahkan pemahaman secara menyeluruh.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Berbasis Kurikulum Terkini</h3>
+                <p>Disusun berdasarkan perkembangan kurikulum terbaru termasuk Kurikulum Merdeka dan asesmen nasional.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>Praktis & Aplikatif</h3>
+                <p>Dilengkapi contoh-contoh nyata implementasi di kelas SD/MI yang dapat langsung dipraktikkan oleh guru.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-tasks"></i></div>
+                <h3>Asesmen 3 Ranah</h3>
+                <p>Membahas penilaian sikap, pengetahuan, dan keterampilan secara lengkap dengan rubrik penilaian.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Analisis & Tindak Lanjut</h3>
+                <p>Panduan lengkap pengolahan hasil penilaian, pelaporan, hingga program tindak lanjut remedial dan pengayaan.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Untuk Semua Pihak</h3>
+                <p>Cocok untuk mahasiswa PGMI, guru SD/MI, kepala sekolah, pengawas, dan praktisi pendidikan dasar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="kontak">
+        <div class="cta-content animate-on-scroll">
+            <h2>Tertarik Membaca Buku Ini?</h2>
+            <p>Dapatkan buku "Evaluasi dan Penilaian Pembelajaran SD/MI" karya Wiwin Arbaini Wahyuningsih, M.Pd. sebagai referensi utama Anda dalam memahami dunia evaluasi pendidikan.</p>
+            <a href="mailto:wiwin721004@gmail.com" class="btn-primary">
+                <i class="fas fa-envelope"></i> Hubungi Penulis
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Evaluasi & Penilaian Pembelajaran SD/MI</h3>
+                <p>Buku referensi akademik untuk mahasiswa, guru, dan praktisi pendidikan dasar dalam memahami konsep dan implementasi evaluasi pembelajaran yang efektif.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Penulis</a></li>
+                    <li><a href="#bab">Daftar Bab</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kontak</h4>
+                <ul>
+                    <li><a href="mailto:wiwin721004@gmail.com"><i class="fas fa-envelope"></i> wiwin721004@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-university"></i> PGMI</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Evaluasi dan Penilaian Pembelajaran SD/MI. All rights reserved.</p>
+            <div class="social-links">
+                <a href="mailto:wiwin721004@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fas fa-globe"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const value = parseInt(stat.textContent);
+                        if (!isNaN(value)) {
+                            animateCounter(stat, value);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>

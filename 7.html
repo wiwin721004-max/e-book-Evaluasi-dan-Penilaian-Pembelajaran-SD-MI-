@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 7 - Asesmen Sumatif dalam Pembelajaran | Evaluasi dan Penilaian Pembelajaran SD/MI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --dark: #1a1a2e;
+            --dark-lighter: #16213e;
+            --dark-card: #0f3460;
+            --white: #ffffff;
+            --cream: #f8f4e8;
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 46, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .chapter-header {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 50px 80px;
+            position: relative;
+            text-align: center;
+        }
+
+        .chapter-header-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .chapter-number-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            opacity: 0.85;
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .chapter-breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .breadcrumb-link {
+            padding: 10px 22px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            padding: 80px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 70px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(15, 52, 96, 0.3));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .content-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+        }
+
+        .block-letter {
+            display: inline-block;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .content-block h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin: 25px 0 15px;
+            padding-left: 15px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .content-block ul, .content-block ol {
+            margin: 15px 0 20px 25px;
+            color: var(--text-light);
+        }
+
+        .content-block li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .content-block ul li::marker {
+            color: var(--gold);
+        }
+
+        .content-block ol li::marker {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '\f0eb';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box p {
+            color: var(--gold-light) !important;
+            font-style: italic;
+        }
+
+        .quote-box {
+            background: rgba(15, 52, 96, 0.4);
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .quote-box .quote-author {
+            display: block;
+            margin-top: 10px;
+            color: var(--gold);
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(15, 52, 96, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .content-table th {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            padding: 15px;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .content-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-light);
+        }
+
+        .content-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .important-points {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(192, 57, 43, 0.05));
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .important-points h3 {
+            font-family: 'Playfair Display', serif;
+            color: #e74c3c;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-points ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .important-points li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: var(--text-light);
+            border-bottom: 1px solid rgba(231, 76, 60, 0.1);
+        }
+
+        .important-points li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #e74c3c;
+        }
+
+        .important-points li:last-child {
+            border-bottom: none;
+        }
+
+        .formative-test-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .formative-test-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .formative-test-section p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-test {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-test:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 60px 0 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 52, 96, 0.5));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-btn-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-btn-text {
+            flex: 1;
+        }
+
+        .nav-btn-label {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-btn.next {
+            text-align: right;
+            flex-direction: row-reverse;
+        }
+
+        .footer {
+            padding: 60px 50px 30px;
+            background: rgba(10, 10, 20, 0.8);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chapter-header {
+                padding: 120px 20px 60px;
+            }
+
+            .chapter-number-big {
+                font-size: 5rem;
+            }
+
+            .chapter-title {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 40px 20px;
+            }
+
+            .content-block {
+                padding: 25px 20px;
+            }
+
+            .block-title {
+                font-size: 1.4rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn.next {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 65%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 92%; animation-delay: 5s;"></div>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">EPPI SD/MI</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#keunggulan">Keunggulan</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="chapter-header">
+        <div class="chapter-header-content">
+            <div class="chapter-badge">Bab 7 dari 16</div>
+            <div class="chapter-number-big">07</div>
+            <h1 class="chapter-title">Asesmen Sumatif dalam Pembelajaran</h1>
+            <p class="chapter-subtitle">
+                Memahami konsep, tujuan, karakteristik, dan implementasi asesmen sumatif sebagai alat untuk mengukur pencapaian hasil belajar siswa pada akhir periode pembelajaran di SD/MI.
+            </p>
+            <div class="chapter-breadcrumb">
+                <a href="index.html" class="breadcrumb-link"><i class="fas fa-home"></i> Beranda</a>
+                <a href="index.html#bab" class="breadcrumb-link"><i class="fas fa-list"></i> Daftar Bab</a>
+                <a href="uji-formatif-7.html" class="breadcrumb-link"><i class="fas fa-clipboard-check"></i> Uji Formatif</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+
+        <!-- A -->
+        <div class="content-block">
+            <div class="block-letter">A</div>
+            <h2 class="block-title">Pengertian Asesmen Sumatif</h2>
+            <p>
+                <strong>Asesmen sumatif</strong> adalah penilaian yang dilakukan pada akhir periode pembelajaran (akhir bab, akhir semester, atau akhir jenjang) untuk mengukur pencapaian hasil belajar siswa secara keseluruhan. Asesmen sumatif berfungsi sebagai <strong>alat evaluasi</strong> untuk menentukan sejauh mana tujuan pembelajaran telah tercapai dan digunakan sebagai dasar pengambilan keputusan tentang kelulusan, kenaikan kelas, atau pemberian nilai akhir.
+            </p>
+
+            <div class="quote-box">
+                "Asesmen sumatif adalah cermin yang menunjukkan sejauh mana perjalanan belajar siswa telah membawa mereka mencapai tujuan yang ditetapkan."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+
+            <p>
+                Dalam Kurikulum Merdeka, asesmen sumatif tetap memiliki posisi penting namun dengan <strong>penekanan yang berbeda</strong>. Asesmen sumatif tidak lagi menjadi satu-satunya penentu keberhasilan siswa, melainkan salah satu komponen yang diintegrasikan dengan asesmen formatif dan diagnostik untuk memberikan gambaran utuh tentang perkembangan siswa.
+            </p>
+
+            <h4>Perbedaan Asesmen Sumatif dengan Asesmen Lainnya</h4>
+            <ul>
+                <li><strong>Asesmen Diagnostik:</strong> Awal pembelajaran → <em>assessment before learning</em></li>
+                <li><strong>Asesmen Formatif:</strong> Selama proses pembelajaran → <em>assessment for learning</em> dan <em>assessment as learning</em></li>
+                <li><strong>Asesmen Sumatif:</strong> Akhir pembelajaran → <em>assessment of learning</em></li>
+            </ul>
+        </div>
+
+        <!-- B -->
+        <div class="content-block">
+            <div class="block-letter">B</div>
+            <h2 class="block-title">Tujuan dan Fungsi Asesmen Sumatif</h2>
+            <p>
+                Asesmen sumatif memiliki berbagai tujuan dan fungsi yang strategis dalam sistem pendidikan di SD/MI:
+            </p>
+
+            <h4>1. Mengukur Pencapaian Hasil Belajar</h4>
+            <p>
+                Asesmen sumatif digunakan untuk mengukur sejauh mana siswa telah mencapai <strong>kompetensi yang ditargetkan</strong> dalam kurikulum. Hasil asesmen memberikan gambaran tentang apa yang telah dikuasai dan apa yang belum dikuasai oleh siswa.
+            </p>
+
+            <h4>2. Menentukan Kelulusan dan Kenaikan Kelas</h4>
+            <p>
+                Hasil asesmen sumatif menjadi salah satu dasar untuk menentukan apakah siswa <strong>lulus</strong> dari suatu jenjang atau <strong>naik kelas</strong>. Keputusan ini didasarkan pada pencapaian kompetensi minimum yang telah ditetapkan.
+            </p>
+
+            <h4>3. Memberikan Nilai Akhir (Rapor)</h4>
+            <p>
+                Asesmen sumatif memberikan <strong>nilai akhir</strong> yang dilaporkan dalam rapor siswa. Nilai ini merupakan akumulasi dari berbagai penilaian yang dilakukan selama periode pembelajaran.
+            </p>
+
+            <h4>4. Mengevaluasi Efektivitas Program Pembelajaran</h4>
+            <p>
+                Hasil asesmen sumatif juga digunakan untuk <strong>mengevaluasi</strong> sejauh mana program pembelajaran yang dirancang efektif dalam mencapai tujuan yang ditetapkan.
+            </p>
+
+            <h4>5. Memberikan Informasi kepada Pemangku Kepentingan</h4>
+            <p>
+                Asesmen sumatif menyediakan <strong>informasi</strong> tentang capaian belajar siswa kepada berbagai pemangku kepentingan, termasuk orang tua, sekolah, dan pemerintah.
+            </p>
+
+            <h4>6. Sebagai Bahan Akreditasi dan Evaluasi Sekolah</h4>
+            <p>
+                Data hasil asesmen sumatif juga digunakan sebagai <strong>indikator kualitas</strong> sekolah dalam proses akreditasi dan evaluasi kinerja sekolah.
+            </p>
+
+            <div class="highlight-box">
+                <p>Dalam Kurikulum Merdeka, asesmen sumatif tidak hanya berfungsi sebagai penentu kelulusan (<em>assessment of learning</em>), tetapi juga sebagai umpan balik bagi sekolah dan pemerintah untuk memperbaiki kualitas pendidikan secara sistemik.</p>
+            </div>
+        </div>
+
+        <!-- C -->
+        <div class="content-block">
+            <div class="block-letter">C</div>
+            <h2 class="block-title">Karakteristik Asesmen Sumatif yang Efektif</h2>
+            <p>
+                Asesmen sumatif yang efektif memiliki beberapa karakteristik penting:
+            </p>
+
+            <h4>1. Komprehensif</h4>
+            <p>
+                Asesmen sumatif harus mencakup seluruh <strong>kompetensi</strong> yang telah dipelajari selama periode tertentu, bukan hanya sebagian kecil dari materi.
+            </p>
+
+            <h4>2. Valid dan Reliabel</h4>
+            <p>
+                Instrumen asesmen sumatif harus <strong>valid</strong> (mengukur apa yang seharusnya diukur) dan <strong>reliabel</strong> (konsisten hasilnya) agar dapat dipertanggungjawabkan.
+            </p>
+
+            <h4>3. Berbasis Kriteria</h4>
+            <p>
+                Asesmen sumatif menggunakan <strong>kriteria yang jelas</strong> (KKM/Kriteria Ketuntasan Minimal) untuk menentukan apakah siswa telah mencapai kompetensi yang ditargetkan.
+            </p>
+
+            <h4>4. Objektif</h4>
+            <p>
+                Penilaian harus <strong>bebas dari bias</strong> dan subjektivitas, menggunakan rubrik atau pedoman penilaian yang jelas dan transparan.
+            </p>
+
+            <h4>5. Mengukur Berbagai Ranah</h4>
+            <p>
+                Asesmen sumatif harus mengukur <strong>tiga ranah</strong> kompetensi: kognitif, afektif, dan psikomotorik, sesuai dengan tuntutan kurikulum.
+            </p>
+
+            <h4>6. Transparan</h4>
+            <p>
+                Kriteria dan mekanisme penilaian harus <strong>diketahui</strong> oleh siswa dan orang tua sejak awal, sehingga tidak menimbulkan kejutan atau ketidakadilan.
+            </p>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Karakteristik</th>
+                            <th>Penjelasan</th>
+                            <th>Implementasi di SD/MI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Komprehensif</td>
+                            <td>Mencakup semua kompetensi</td>
+                            <td>Soal mencakup semua KD yang diajarkan</td>
+                        </tr>
+                        <tr>
+                            <td>Valid & Reliabel</td>
+                            <td>Tepat dan konsisten</td>
+                            <td>Menggunakan soal yang telah diuji coba</td>
+                        </tr>
+                        <tr>
+                            <td>Berbasis Kriteria</td>
+                            <td>Ada patokan jelas</td>
+                            <td>Menggunakan KKM untuk menentukan tuntas</td>
+                        </tr>
+                        <tr>
+                            <td>Objektif</td>
+                            <td>Bebas bias</td>
+                            <td>Menggunakan rubrik dan kunci jawaban</td>
+                        </tr>
+                        <tr>
+                            <td>Mengukur 3 Ranah</td>
+                            <td>Kognitif, afektif, psikomotorik</td>
+                            <td>Penilaian sikap, pengetahuan, keterampilan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- D -->
+        <div class="content-block">
+            <div class="block-letter">D</div>
+            <h2 class="block-title">Jenis-Jenis Asesmen Sumatif di SD/MI</h2>
+            <p>
+                Berdasarkan waktu pelaksanaannya, asesmen sumatif di SD/MI dapat dibedakan menjadi beberapa jenis:
+            </p>
+
+            <h4>1. Asesmen Sumatif Akhir Bab (Sumatif Harian)</h4>
+            <p>
+                Dilakukan setelah satu bab atau tema pembelajaran selesai. Tujuannya adalah untuk mengukur <strong>penguasaan siswa</strong> terhadap kompetensi dalam satu bab tersebut.
+            </p>
+            <ul>
+                <li>Dilakukan setiap selesai satu bab/tema</li>
+                <li>Materi mencakup satu bab/tema tertentu</li>
+                <li>Hasil digunakan untuk perbaikan pembelajaran berikutnya</li>
+            </ul>
+
+            <h4>2. Asesmen Sumatif Tengah Semester (STS)</h4>
+            <p>
+                Dilakukan di <strong>tengah semester</strong> untuk mengukur pencapaian siswa terhadap kompetensi yang telah diajarkan pada setengah semester pertama.
+            </p>
+            <ul>
+                <li>Dilakukan pada pertengahan semester</li>
+                <li>Materi mencakup kompetensi yang telah diajarkan</li>
+                <li>Hasil digunakan untuk evaluasi dan perbaikan</li>
+            </ul>
+
+            <h4>3. Asesmen Sumatif Akhir Semester (SAS)</h4>
+            <p>
+                Dilakukan di <strong>akhir semester</strong> untuk mengukur pencapaian siswa secara keseluruhan dalam satu semester.
+            </p>
+            <ul>
+                <li>Dilakukan pada akhir semester</li>
+                <li>Materi mencakup semua kompetensi dalam satu semester</li>
+                <li>Hasil digunakan untuk penentuan kenaikan kelas</li>
+            </ul>
+
+            <h4>4. Asesmen Sumatif Akhir Tahun (SAT)</h4>
+            <p>
+                Dilakukan di <strong>akhir tahun ajaran</strong> untuk mengukur pencapaian siswa secara keseluruhan dalam satu tahun ajaran.
+            </p>
+            <ul>
+                <li>Dilakukan pada akhir tahun ajaran</li>
+                <li>Materi mencakup semua kompetensi dalam satu tahun</li>
+                <li>Hasil digunakan untuk kelulusan dan kenaikan kelas</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p>Dalam Kurikulum Merdeka, penamaan asesmen sumatif di SD/MI adalah: Sumatif Harian, Sumatif Tengah Semester (STS), dan Sumatif Akhir Semester (SAS). Asesmen Akhir Tahun (SAT) dilakukan untuk kelas 6 sebagai penentu kelulusan.</p>
+            </div>
+        </div>
+
+        <!-- E -->
+        <div class="content-block">
+            <div class="block-letter">E</div>
+            <h2 class="block-title">Teknik dan Instrumen Asesmen Sumatif</h2>
+            <p>
+                Guru SD/MI dapat menggunakan berbagai teknik dan instrumen asesmen sumatif yang bervariasi:
+            </p>
+
+            <h4>1. Tes Tertulis</h4>
+            <p>
+                Tes tertulis adalah teknik asesmen sumatif yang paling umum digunakan. Bentuknya dapat berupa:
+            </p>
+            <ul>
+                <li><strong>Pilihan Ganda</strong> — mengukur pemahaman konsep</li>
+                <li><strong>Isian Singkat</strong> — mengukur pengetahuan faktual</li>
+                <li><strong>Uraian</strong> — mengukur kemampuan berpikir tingkat tinggi</li>
+                <li><strong>Menjodohkan</strong> — mengukur kemampuan menghubungkan</li>
+            </ul>
+
+            <h4>2. Tes Lisan</h4>
+            <p>
+                Tes lisan dilakukan melalui <strong>tanya jawab langsung</strong> antara guru dan siswa. Sangat efektif untuk mengukur pemahaman konsep secara mendalam.
+            </p>
+
+            <h4>3. Tes Perbuatan (Praktik)</h4>
+            <p>
+                Tes perbuatan mengukur <strong>keterampilan</strong> siswa dalam melakukan sesuatu. Sangat cocok untuk mata pelajaran yang menekankan pada praktik (IPA, SBdP, PJOK, dll.).
+            </p>
+
+            <h4>4. Portofolio</h4>
+            <p>
+                Portofolio adalah <strong>kumpulan karya</strong> siswa selama periode tertentu yang menunjukkan perkembangan dan pencapaian mereka.
+            </p>
+
+            <h4>5. Proyek</h4>
+            <p>
+                Tugas proyek memungkinkan siswa <strong>mengaplikasikan</strong> pengetahuan dan keterampilan mereka dalam menyelesaikan masalah nyata.
+            </p>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Teknik</th>
+                            <th>Bentuk Instrumen</th>
+                            <th>Cocok untuk Mata Pelajaran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tes Tertulis</td>
+                            <td>PG, Isian, Uraian</td>
+                            <td>Matematika, Bahasa Indonesia, IPA, IPS</td>
+                        </tr>
+                        <tr>
+                            <td>Tes Lisan</td>
+                            <td>Tanya jawab</td>
+                            <td>Bahasa Indonesia, Agama, PPKn</td>
+                        </tr>
+                        <tr>
+                            <td>Tes Praktik</td>
+                            <td>Unjuk kerja</td>
+                            <td>IPA, SBdP, PJOK</td>
+                        </tr>
+                        <tr>
+                            <td>Portofolio</td>
+                            <td>Kumpulan karya</td>
+                            <td>Bahasa Indonesia, Seni, PPKn</td>
+                        </tr>
+                        <tr>
+                            <td>Proyek</td>
+                            <td>Tugas terstruktur</td>
+                            <td>IPA, IPS, Seni</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- F -->
+        <div class="content-block">
+            <div class="block-letter">F</div>
+            <h2 class="block-title">Asesmen Sumatif dalam Kurikulum Merdeka</h2>
+            <p>
+                Dalam Kurikulum Merdeka, asesmen sumatif memiliki posisi yang berbeda dibandingkan dengan kurikulum sebelumnya:
+            </p>
+
+            <h4>1. Bukan Satu-Satunya Penentu</h4>
+            <p>
+                Asesmen sumatif bukan lagi satu-satunya penentu keberhasilan siswa. Nilai akhir siswa merupakan <strong>akumulasi</strong> dari asesmen formatif, sumatif, dan portofolio.
+            </p>
+
+            <h4>2. Berbasis Kompetensi</h4>
+            <p>
+                Asesmen sumatif berfokus pada <strong>pencapaian kompetensi</strong>, bukan pada perolehan nilai. Siswa dinilai berdasarkan kemajuan mereka dalam menguasai kompetensi yang ditargetkan.
+            </p>
+
+            <h4>3. Integrasi dengan Asesmen Formatif</h4>
+            <p>
+                Asesmen sumatif tidak berdiri sendiri, tetapi <strong>terintegrasi</strong> dengan asesmen formatif. Hasil asesmen formatif menjadi bagian dari penilaian akhir.
+            </p>
+
+            <h4>4. Fleksibilitas Bentuk</h4>
+            <p>
+                Guru diberikan <strong>kebebasan</strong> untuk mengembangkan berbagai bentuk asesmen sumatif yang sesuai dengan konteks dan karakteristik siswa.
+            </p>
+
+            <h4>5. Penekanan pada Pemahaman, Bukan Hafalan</h4>
+            <p>
+                Soal-soal asesmen sumatif dalam Kurikulum Merdeka menekankan pada <strong>pemahaman konsep</strong> dan kemampuan berpikir tingkat tinggi (HOTS), bukan sekadar hafalan.
+            </p>
+
+            <div class="quote-box">
+                "Kurikulum Merdeka mengajak kita untuk melihat asesmen sumatif bukan sebagai akhir dari pembelajaran, tetapi sebagai bagian dari siklus belajar yang berkelanjutan."
+                <span class="quote-author">— Wiwin Arbaini Wahyuningsih, M.Pd.</span>
+            </div>
+
+            <h4>Perbedaan Asesmen Sumatif: Kurikulum 2013 vs Kurikulum Merdeka</h4>
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Kurikulum 2013</th>
+                            <th>Kurikulum Merdeka</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Penekanan</strong></td>
+                            <td>Hasil akhir (nilai)</td>
+                            <td>Pencapaian kompetensi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cakupan</strong></td>
+                            <td>Nilai akhir semester</td>
+                            <td>Akumulasi formatif + sumatif + portofolio</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bentuk Soal</strong></td>
+                            <td>Cenderung LOTS</td>
+                            <td>Menekankan HOTS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fungsi</strong></td>
+                            <td>Penentu kelulusan</td>
+                            <td>Evaluasi dan perbaikan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frekuensi</strong></td>
+                            <td>UTS dan UAS</td>
+                            <td>Sumatif Harian, STS, SAS, SAT</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- G -->
+        <div class="content-block">
+            <div class="block-letter">G</div>
+            <h2 class="block-title">Implementasi Asesmen Sumatif di SD/MI</h2>
+            <p>
+                Berikut adalah panduan praktis bagi guru SD/MI dalam mengimplementasikan asesmen sumatif:
+            </p>
+
+            <h4>1. Perencanaan Asesmen Sumatif</h4>
+            <ul>
+                <li>Buat <strong>kisi-kisi</strong> soal yang mencakup semua kompetensi yang diujikan</li>
+                <li>Tentukan <strong>tingkat kesulitan</strong> soal yang bervariasi (mudah, sedang, sulit)</li>
+                <li>Siapkan <strong>rubrik penilaian</strong> yang jelas dan transparan</li>
+                <li>Tentukan <strong>KKM</strong> (Kriteria Ketuntasan Minimal) untuk setiap mata pelajaran</li>
+            </ul>
+
+            <h4>2. Pelaksanaan Asesmen Sumatif</h4>
+            <ul>
+                <li>Laksanakan asesmen dalam <strong>suasana yang kondusif</strong> dan tidak menekan</li>
+                <li>Berikan <strong>instruksi yang jelas</strong> kepada siswa sebelum mengerjakan</li>
+                <li>Pastikan <strong>kejujuran dan integritas</strong> dalam pelaksanaan asesmen</li>
+                <li>Lakukan pengawasan yang <strong>proporsional</strong> dan tidak mengintimidasi</li>
+            </ul>
+
+            <h4>3. Pengolahan dan Analisis Hasil</h4>
+            <ul>
+                <li>Periksa hasil asesmen <strong>secara objektif</strong> dengan menggunakan rubrik</li>
+                <li>Lakukan <strong>analisis butir soal</strong> untuk mengetahui kualitas soal</li>
+                <li>Identifikasi <strong>pola kesalahan</strong> siswa untuk perbaikan</li>
+                <li>Hitung <strong>tingkat ketuntasan</strong> siswa secara keseluruhan</li>
+            </ul>
+
+            <h4>4. Tindak Lanjut Hasil Asesmen</h4>
+            <ul>
+                <li>Berikan <strong>program remedial</strong> bagi siswa yang belum tuntas</li>
+                <li>Berikan <strong>program pengayaan</strong> bagi siswa yang sudah tuntas</li>
+                <li>Komunikasikan <strong>hasil asesmen</strong> kepada siswa dan orang tua</li>
+                <li>Gunakan hasil asesmen untuk <strong>memperbaiki</strong> program pembelajaran berikutnya</li>
+            </ul>
+        </div>
+
+        <!-- Important Points -->
+        <div class="important-points">
+            <h3><i class="fas fa-star"></i> Poin Penting untuk Dipahami</h3>
+            <ul>
+                <li>Pahami pengertian dan tujuan asesmen sumatif dalam pembelajaran</li>
+                <li>Kuasai karakteristik asesmen sumatif yang efektif</li>
+                <li>Kenali berbagai jenis asesmen sumatif di SD/MI (Sumatif Harian, STS, SAS, SAT)</li>
+                <li>Pahami berbagai teknik dan instrumen asesmen sumatif</li>
+                <li>Pahami peran asesmen sumatif dalam Kurikulum Merdeka</li>
+                <li>Bedakan asesmen sumatif dengan asesmen diagnostik dan formatif</li>
+            </ul>
+        </div>
+
+        <!-- Formative Test -->
+        <div class="formative-test-section">
+            <h3><i class="fas fa-clipboard-check"></i> Uji Formatif Bab 7</h3>
+            <p>Uji pemahaman Anda terhadap materi Asesmen Sumatif dalam Pembelajaran melalui soal-soal formatif yang telah disiapkan.</p>
+            <a href="uji-formatif-7.html" class="btn-test">
+                <i class="fas fa-play-circle"></i> Kerjakan Uji Formatif
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="6.html" class="nav-btn">
+                <div class="nav-btn-icon"><i class="fas fa-arrow-left"></i></div>
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Sebelumnya</div>
+                    <div class="nav-btn-title">Bab 6 ←</div>
+                </div>
+            </a>
+            <a href="8.html" class="nav-btn next">
+                <div class="nav-btn-text">
+                    <div class="nav-btn-label">Selanjutnya</div>
+                    <div class="nav-btn-title">Bab 8 →</div>
+                </div>
+                <div class="nav-btn-icon"><i class="fas fa-arrow-right"></i></div>
+            </a>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Evaluasi & Penilaian Pembelajaran SD/MI</h3>
+                <p>Buku referensi akademik untuk mahasiswa, guru, dan praktisi pendidikan dasar dalam memahami konsep dan implementasi evaluasi pembelajaran yang efektif.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi Buku</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#tentang">Tentang Penulis</a></li>
+                    <li><a href="index.html#bab">Daftar Bab</a></li>
+                    <li><a href="index.html#keunggulan">Keunggulan</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Daftar Bab</h4>
+                <ul>
+                    <li><a href="1.html">Bab 1 - Konsep Dasar</a></li>
+                    <li><a href="2.html">Bab 2 - Penilaian Pembelajaran</a></li>
+                    <li><a href="3.html">Bab 3 - Fungsi & Tujuan</a></li>
+                    <li><a href="4.html">Bab 4 - Prinsip Evaluasi</a></li>
+                    <li><a href="5.html">Bab 5 - Asesmen Diagnostik</a></li>
+                    <li><a href="6.html">Bab 6 - Asesmen Formatif</a></li>
+                    <li><a href="7.html">Bab 7 - Asesmen Sumatif</a></li>
+                    <li><a href="index.html#bab">Lihat Semua →</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wiwin Arbaini Wahyuningsih, M.Pd. — Evaluasi dan Penilaian Pembelajaran SD/MI</p>
+            <p><i class="fas fa-envelope"></i> wiwin721004@gmail.com | <i class="fas fa-university"></i> PGMI</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
